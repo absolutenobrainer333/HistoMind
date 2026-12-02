@@ -1,0 +1,16 @@
+{
+  "name": "histomind",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-vm-modules --test tests/*.test.mjs",
+    "start": "node scripts/serve.mjs",
+    "demo": "node scripts/build.mjs && node scripts/demo.mjs",
+    "tts": "node scripts/tts.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

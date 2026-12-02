@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794931200000,
+      "tag": "0000_submissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794996000000,
+      "tag": "0001_classroom",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795060000000,
+      "tag": "0002_reviewed_library",
+      "breakpoints": true
+    }
+  ]
+}
