@@ -41,7 +41,7 @@ function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));$('#s
 function progress(){const count=['initial','evidence','perspectives','conclusion'].filter(k=>state[k].trim()).length;$('#progress').textContent='Đã viết '+count+'/4 mục';}
 
 // Điều hướng
-const views=['dialogue','context','verify','worksheet','teacher','classroom'];
+const views=['dialogue','context','verify','worksheet','teacher','classroom','account'];
 function view(name,focus=true){if(!views.includes(name))name='dialogue';$$('.view').forEach(e=>e.hidden=e.id!==name);$$('.nav[data-view]').forEach(b=>{const on=b.dataset.view===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});history.replaceState(null,'','#'+name);if(focus){$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}}
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
 

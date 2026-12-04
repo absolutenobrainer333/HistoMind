@@ -1,3 +1,33 @@
+// Chạy HistoMind trên Node bằng @hono/node-server, dữ liệu lưu SQLite tại data/histomind.sqlite.
+// Biến môi trường (đọc thêm từ .env nếu có): PORT, HOST, DB_FILE, TEACHER_EMAILS, GEMINI_API_KEY,
+// GEMINI_MODEL, TTS_URL, TRUST_PROXY (=1 khi đứng sau ngrok/reverse proxy HTTPS).
+import fs from 'node:fs';
+import {getRequestListener} from '@hono/node-server';
 import http from 'node:http';
-import worker from '../dist/server/index.js';
-http.createServer(async(req,res)=>{try{let body='';for await(const chunk of req)body+=chunk;const request=new Request('http://127.0.0.1:4173'+req.url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body}: {})});const response=await worker.fetch(request,process.env);res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch{res.writeHead(500);res.end('Server error');}}).listen(4173,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4173'));
+import app from '../dist/server/index.js';
+import {openDatabase} from '../src/node-d1.js';
+
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
+
+const PORT = Number(process.env.PORT || 4173);
+const HOST = process.env.HOST || '127.0.0.1';
+const {DB, applied} = openDatabase(process.env.DB_FILE || 'data/histomind.sqlite');
+if (applied.length) console.log('Đã áp dụng migration: ' + applied.join(', '));
+
+const env = {};
+for (const key of ['TEACHER_EMAILS', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'TTS_URL', 'TTS_VOICES', 'AUTH_MODE', 'REQUIRE_REVIEW'])
+  if (process.env[key]) env[key] = process.env[key];
+env.DB = DB;
+if (env.AUTH_MODE === 'platform') {
+  console.error('AUTH_MODE=platform chỉ dùng sau gateway xác thực (Sites). Máy chủ Node không chạy chế độ này.');
+  process.exit(1);
+}
+
+// Sau proxy HTTPS (ngrok), dựng URL theo X-Forwarded-Proto để kiểm tra Origin và cookie Secure đúng.
+const trustProxy = process.env.TRUST_PROXY === '1';
+const listener = getRequestListener((request) => app.fetch(request, env));
+http.createServer((req, res) => {
+  if (trustProxy && req.headers['x-forwarded-proto'] === 'https' && req.headers.host && req.url.startsWith('/'))
+    req.url = 'https://' + req.headers.host + req.url;
+  listener(req, res);
+}).listen(PORT, HOST, () => console.log('HistoMind: http://' + HOST + ':' + PORT + (trustProxy ? ' (tin X-Forwarded-Proto)' : '')));

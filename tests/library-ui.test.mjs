@@ -4,7 +4,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import {JSDOM} from 'jsdom';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,5));}assert.ok(fn(),'UI did not reach expected state');}
 test('Teacher reviews and publishes; student reads phase evidence and quote; withdrawal stops dialogue',async()=>{
  const sql=new DatabaseSync(':memory:'),windows=[];
@@ -12,7 +14,7 @@ test('Teacher reviews and publishes; student reads phase evidence and quote; wit
  const DB={prepare:q=>({bind:(...a)=>({first:async()=>sql.prepare(q).get(...a)||null,all:async()=>({results:sql.prepare(q).all(...a)}),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...a).changes)}})})})};
  async function page(user){
   const dom=new JSDOM(await fs.readFile('src/index.html','utf8'),{url:'https://school.test/',runScripts:'outside-only'}),w=dom.window;windows.push(w);w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true;
-  w.fetch=(path,options={})=>worker.fetch(new Request(new URL(path,w.location.href),{...options,headers:{...options.headers,origin:w.location.origin,'oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.com'}}),{DB,TEACHER_EMAILS:'teacher@example.com'});
+  w.fetch=(path,options={})=>worker.fetch(new Request(new URL(path,w.location.href),{...options,headers:{...options.headers,origin:w.location.origin,'oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.com'}}),{DB,TEACHER_EMAILS:'teacher@example.com',REQUIRE_REVIEW:'1'});
   const cache=new Map();async function module(file){if(cache.has(file))return cache.get(file);const m=new vm.SourceTextModule(await fs.readFile('src/'+file,'utf8'),{context:dom.getInternalVMContext()});cache.set(file,m);await m.link(s=>module(s.replace('./','')));return m;}await(await module('app.js')).evaluate();return w;
  }
  const button=(w,label)=>[...w.document.querySelectorAll('#library-review button')].find(b=>b.textContent===label);

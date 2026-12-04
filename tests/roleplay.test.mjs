@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 import {seedPackage} from '../src/library-seed.js';
 import {validatePackage,eligibleEvidence} from '../src/library.js';
 import {rpClassify,rpCheckReply,rpPersona,rpRefusal} from '../src/roleplay.js';

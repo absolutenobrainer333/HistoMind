@@ -26,6 +26,15 @@ export function validatePackage(value,id){
  return {characterId:id,title:libraryText(value.title,100),editorNote:libraryText(value.editorNote||'',2000,false),stages,sources,...(value.persona?{persona:rpValidatePersona(value.persona)}:{})};
 }
 export async function readPublished(db,id){const row=await db.prepare('SELECT published_json,published_revision,updated_at FROM content_packages WHERE character_id=?').bind(id).first();return row?.published_json?{package:JSON.parse(row.published_json),revision:row.published_revision,updatedAt:row.updated_at}:null;}
+// Học liệu dùng để đối thoại: bản giáo viên đã công bố; nếu chưa có thì dùng học liệu mặc định (reviewed:false).
+// Không dùng học liệu mặc định khi giáo viên đã chủ động thu hồi hồ sơ, hoặc khi đặt REQUIRE_REVIEW=1.
+export async function readAvailable(db,id,env={}){
+ const published=await readPublished(db,id);if(published)return {...published,reviewed:true};
+ if(env.REQUIRE_REVIEW==='1')return null;
+ const row=await db.prepare('SELECT action FROM content_packages WHERE character_id=?').bind(id).first();
+ if(row?.action==='withdraw')return null;
+ return {package:seedPackage(id),revision:0,updatedAt:null,reviewed:false};
+}
 export function eligibleEvidence(pkg,stageId){const stage=pkg.stages.find(s=>s.id===stageId)||(!stageId?pkg.stages.at(-1):null);if(!stage)throw Error('Giai đoạn không hợp lệ.');return {stage,evidence:pkg.sources.flatMap(s=>s.passages.filter(p=>p.eventYear<=stage.cutoff).map(p=>({...p,sourceId:s.id,sourceTitle:s.title,url:s.url,author:s.author,publication:s.publication,limit:s.limit})))};}
 export function temporalConflict(question,cutoff){const q=question.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');const years=[...q.matchAll(/\b(?:nam\s+)?(\d{4})\b|\bnam\s+(\d{1,3})\b/g)].map(m=>Number(m[1]||m[2]));return years.some(y=>y>cutoff)||/\b(internet|facebook|smartphone|dien thoai|chatgpt|tri tue nhan tao|may bay|xe tang)\b/.test(q);}
 // roleplay (tùy chọn): {speaker, text, outcome, source, reason} — lời nhập vai đã qua hậu kiểm và kết quả phân loại.
@@ -44,7 +53,7 @@ export async function libraryRoutes(request,env){
  if(!characters.some(c=>c.id===id))return libraryJSON({error:'Nhân vật không hợp lệ.'},400);
  if(!['GET','POST'].includes(request.method))return libraryJSON({error:'Phương thức không hợp lệ.'},405);
  try{
-  if(url.pathname==='/api/library'&&request.method==='GET'){const published=await readPublished(env.DB,id);return libraryJSON({published,...(published||{}),teacher});}
+  if(url.pathname==='/api/library'&&request.method==='GET'){const published=await readAvailable(env.DB,id,env);return libraryJSON({published,...(published||{}),teacher});}
   if(!teacher)return libraryJSON({error:'Chỉ giáo viên được biên tập và duyệt học liệu.'},403);
   if(url.pathname==='/api/library/review'&&request.method==='GET'){
    const row=await env.DB.prepare('SELECT * FROM content_packages WHERE character_id=?').bind(id).first();

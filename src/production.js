@@ -5,7 +5,7 @@ export async function boundedJSON(request,max=24000){const reader=request.body?.
 export async function allowance(db,user,kind,limit){const bucket=kind+':'+new Date().toISOString().slice(0,13);const row=await db.prepare('INSERT INTO usage_limits (user_id,bucket,count) VALUES (?,?,1) ON CONFLICT(user_id,bucket) DO UPDATE SET count=count+1 RETURNING count').bind(user,bucket).first();return row.count<=limit;}
 export async function productionRoutes(request,env){
  const url=new URL(request.url),user=request.headers.get('oai-authenticated-user-id');
- if(url.pathname==='/api/session')return answerJSON({signedIn:Boolean(user),teacher:teacherAccess(request,env),storage:Boolean(env.DB),ai:Boolean(env.GEMINI_API_KEY&&env.GEMINI_MODEL),model:env.GEMINI_MODEL||null,tts:Boolean(env.TTS_URL)});
+ if(url.pathname==='/api/session')return answerJSON({signedIn:Boolean(user),email:user?request.headers.get('oai-authenticated-user-email'):null,authMode:env.AUTH_MODE==='platform'?'platform':'local',teacher:teacherAccess(request,env),storage:Boolean(env.DB),ai:Boolean(env.GEMINI_API_KEY&&env.GEMINI_MODEL),model:env.GEMINI_MODEL||null,tts:Boolean(env.TTS_URL)});
  if(!['/api/worksheet','/api/teacher/submissions'].includes(url.pathname))return null;
  if(!user)return answerJSON({error:'Vui lòng đăng nhập bằng tài khoản được cấp quyền.'},401);
  if(!env.DB)return answerJSON({error:'Kho lưu bài chưa sẵn sàng.'},503);

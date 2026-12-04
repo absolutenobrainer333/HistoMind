@@ -1,7 +1,9 @@
 import {seedPackage} from '../src/library-seed.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 import {sampleAnswer,validateAnswer} from '../src/content.js';
 const origin='http://localhost';
 test('Homepage and all embedded assets are served',async()=>{for(const path of ['/','/app.js','/styles.css','/content.js']){const r=await worker.fetch(new Request(origin+path));assert.equal(r.status,200);assert.ok((await r.text()).length>100);assert.equal(r.headers.get('x-content-type-options'),'nosniff');}assert.equal((await worker.fetch(new Request(origin+'/unknown'))).status,404);});

@@ -1,5 +1,5 @@
 import {characters,getCharacter} from './characters.js';
-import {readPublished,eligibleEvidence,temporalConflict,groundedAnswer} from './library.js';
+import {readAvailable,eligibleEvidence,temporalConflict,groundedAnswer} from './library.js';
 import {boundedJSON,allowance} from './production.js';
 import {RP_CATEGORIES,RP_REASONS,rpPersona,rpRefusal,rpClassify,rpEvidenceReply,rpCheckReply} from './roleplay.js';
 export async function dialogueRoutes(request,env){
@@ -20,8 +20,8 @@ export async function dialogueRoutes(request,env){
   // Lịch sử hội thoại: chỉ nhận tối đa 3 câu hỏi trước đó của học sinh (không nhận lại lời nhập vai cũ).
   if(body.history!==undefined&&(!Array.isArray(body.history)||body.history.length>3||body.history.some(h=>typeof h!=='string'||h.length>1000)))return reply({error:'Lịch sử hội thoại không hợp lệ.'},400);
   const history=(body.history||[]).map(h=>h.trim()).filter(Boolean);
-  const character=getCharacter(body.characterId),published=await readPublished(env.DB,character.id);
-  if(!published)return reply({error:'Hồ sơ chưa có phiên bản được giáo viên duyệt. Chưa thể đối thoại.'},409);
+  const character=getCharacter(body.characterId),published=await readAvailable(env.DB,character.id,env);
+  if(!published)return reply({error:'Hồ sơ chưa có phiên bản được giáo viên duyệt (hoặc đã bị thu hồi). Chưa thể đối thoại.'},409);
   let context;try{context=eligibleEvidence(published.package,body.stageId);}catch{return reply({error:'Giai đoạn không hợp lệ.'},400);}
   const {stage,evidence}=context;
   if(!await allowance(env.DB,user,live?'chat':'sample',live?30:90))return reply({error:'Đã đạt giới hạn câu hỏi trong giờ.'},429);

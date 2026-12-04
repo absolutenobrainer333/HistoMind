@@ -4,7 +4,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import {JSDOM} from 'jsdom';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 const pause=()=>new Promise(resolve=>setTimeout(resolve,5));
 async function until(check){for(let i=0;i<100;i++){if(check())return;await pause();}assert.ok(check(),'UI did not reach expected state');}
 test('Teacher and student DOM flow: create class, join, assign, submit and grade',async()=>{

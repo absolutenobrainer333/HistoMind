@@ -1,4 +1,6 @@
-"""Máy chủ giọng đọc nhân vật cho HistoMind, dùng VieNeu-TTS (Apache 2.0) chạy trên CPU.
+"""Máy chủ giọng đọc nhân vật cho HistoMind, dùng VieNeu-TTS (Apache 2.0).
+
+Chạy trên GPU NVIDIA (PyTorch CUDA) nếu venv có torch bản CUDA, ngược lại chạy ONNX trên CPU.
 
 Chỉ nghe trên 127.0.0.1. Ứng dụng HistoMind gọi tới đây qua /api/tts (đã kiểm tra đăng nhập, độ dài, giới hạn lượt).
 
@@ -6,7 +8,8 @@ Chỉ nghe trên 127.0.0.1. Ứng dụng HistoMind gọi tới đây qua /api/tt
   POST /synthesize  {"text": "...", "voice": "Thiện Minh"} -> audio/wav
 
 Chạy: tts-server/.venv/Scripts/python tts-server/server.py   (hoặc: npm run tts)
-Biến môi trường: TTS_PORT (mặc định 8765), VIENEU_MODE (v3turbo | v3nano), VIENEU_PRECISION (fp32 | int8).
+Biến môi trường: TTS_PORT (mặc định 8765), VIENEU_MODE (v3turbo | v3nano), VIENEU_PRECISION (fp32 | int8, chỉ CPU),
+VIENEU_DEVICE (auto | cuda | cpu; mặc định auto = dùng GPU nếu có).
 """
 import io
 import json
@@ -23,8 +26,8 @@ PORT = int(os.environ.get("TTS_PORT", "8765"))
 MAX_CHARS = 600
 CACHE_SIZE = 128
 
-state = {"tts": None, "voices": set(), "rate": 48000, "error": None}
-lock = threading.Lock()  # CPU chỉ chạy được một luồng sinh giọng mỗi lúc
+state = {"tts": None, "voices": set(), "rate": 48000, "error": None, "backend": None}
+lock = threading.Lock()  # chỉ chạy một luồng sinh giọng mỗi lúc
 cache: "OrderedDict[tuple[str, str], bytes]" = OrderedDict()
 
 
@@ -38,11 +41,15 @@ def load_model() -> None:
             kwargs["mode"] = os.environ["VIENEU_MODE"]
         if os.environ.get("VIENEU_PRECISION"):
             kwargs["precision"] = os.environ["VIENEU_PRECISION"]
+        if os.environ.get("VIENEU_DEVICE") and kwargs.get("mode", "v3turbo") == "v3turbo":
+            kwargs["device"] = os.environ["VIENEU_DEVICE"]
         tts = Vieneu(**kwargs)
         state["voices"] = {voice_id for _, voice_id in tts.list_preset_voices()}
         state["rate"] = int(getattr(tts, "sample_rate", 24000 if kwargs.get("mode") == "v3nano" else 48000))
+        backend = getattr(tts, "backend", "onnx")
+        state["backend"] = "gpu (pytorch/cuda)" if backend == "pytorch" else "cpu (onnx)"
         state["tts"] = tts
-        print(f"[tts] Đã nạp VieNeu-TTS sau {time.time() - started:.1f}s, {len(state['voices'])} giọng.", flush=True)
+        print(f"[tts] Đã nạp VieNeu-TTS sau {time.time() - started:.1f}s, {len(state['voices'])} giọng, chạy trên {state['backend']}.", flush=True)
     except Exception as exc:  # ghi lại để /health báo lỗi rõ ràng
         state["error"] = f"{type(exc).__name__}: {exc}"
         print("[tts] Không nạp được model:", state["error"], file=sys.stderr, flush=True)
@@ -81,7 +88,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/health":
             return self.send_json(404, {"error": "not found"})
-        self.send_json(200, {"ready": state["tts"] is not None, "error": state["error"], "voices": sorted(state["voices"]), "sampleRate": state["rate"]})
+        self.send_json(200, {"ready": state["tts"] is not None, "error": state["error"], "backend": state["backend"], "voices": sorted(state["voices"]), "sampleRate": state["rate"]})
 
     def do_POST(self):
         if self.path != "/synthesize":
@@ -116,7 +123,13 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=load_model, daemon=True).start()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    # Trên Windows, SO_REUSEADDR cho phép hai tiến trình cùng nghe một cổng: tắt để lần chạy thứ hai báo lỗi rõ ràng.
+    ThreadingHTTPServer.allow_reuse_address = sys.platform != "win32"
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    except OSError as exc:
+        print(f"[tts] Cổng {PORT} đang bận (máy chủ giọng đọc khác đang chạy?): {exc}", file=sys.stderr, flush=True)
+        sys.exit(1)
     print(f"[tts] Máy chủ giọng đọc: http://127.0.0.1:{PORT} (đang nạp model…)", flush=True)
     try:
         server.serve_forever()

@@ -52,7 +52,7 @@ const DB = {prepare: q => ({bind: (...a) => ({
   all: async () => ({results: sql.prepare(q).all(...a)}),
   run: async () => ({meta: {changes: Number(sql.prepare(q).run(...a).changes)}})
 })})};
-const env = {DB, TEACHER_EMAILS: TEACHER_EMAIL, TTS_URL, ...(GEMINI_API_KEY && GEMINI_MODEL ? {GEMINI_API_KEY, GEMINI_MODEL} : {})};
+const env = {AUTH_MODE: 'platform', DB, TEACHER_EMAILS: TEACHER_EMAIL, TTS_URL, ...(GEMINI_API_KEY && GEMINI_MODEL ? {GEMINI_API_KEY, GEMINI_MODEL} : {})};
 
 // ---- Gọi Worker với danh tính demo ----
 const ORIGIN = 'http://127.0.0.1:' + PORT;

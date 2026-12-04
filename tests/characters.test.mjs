@@ -1,7 +1,9 @@
 import {seedPackage} from '../src/library-seed.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 import {characters,characterAnswer,characterQuiz} from '../src/characters.js';
 import {validateAnswer} from '../src/content.js';
 test('Every character has a served JPEG portrait and relevant source-bound answers',async()=>{

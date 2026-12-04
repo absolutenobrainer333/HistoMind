@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {JSDOM} from 'jsdom';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 
 for(const [id,period] of [['hai-ba-trung','40–43'],['ly-cong-uan','XI–XIV'],['tran-hung-dao','1288'],['nguyen-trai','1418–1427'],['quang-trung','1789']]){
  test('Historical map source, asset and enlargement: '+id,async()=>{

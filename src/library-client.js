@@ -7,7 +7,7 @@ export function appendEvidence(message,answer){
  for(const p of answer.evidence||[]){const d=lc('details');d.append(lc('summary',p.id+': '+p.sourceTitle),lc('p','Tóm lược đã duyệt: '+p.summary),lc('p','Vị trí trong nguồn: '+p.location),lc('p',[p.author,p.publication].filter(Boolean).join(', ')),lc('p','Giới hạn: '+p.limit),external('Mở nguồn ↗',p.url));list.append(d);}
  message.append(list);
  for(const q of answer.quotes||[]){const box=lc('div',null,'verified-quote');box.append(lc('strong','Trích nguyên văn ('+q.passageId+')'),lc('blockquote',q.text),lc('p',[q.author,q.publication,q.location].filter(Boolean).join(', ')),external('Đối chiếu bản trích ↗',q.url));message.append(box);}
- message.append(lc('p','Học liệu phiên bản '+answer.revision+', giai đoạn '+answer.stage.label,'answer-meta'));
+ message.append(lc('p',(answer.revision?'Học liệu phiên bản '+answer.revision:'Học liệu mặc định (chưa duyệt)')+', giai đoạn '+answer.stage.label,'answer-meta'));
 }
 export function initializeStudy(character,onSources){
  const slot=id=>document.getElementById(id)||document.querySelector('main');
@@ -18,8 +18,10 @@ export function initializeStudy(character,onSources){
  async function refresh(){state.package=null;document.getElementById('send').disabled=true;document.getElementById('source-list').replaceChildren();banner.className='library-status';banner.replaceChildren(lc('p','Đang tải tư liệu…'));
   try{const data=await libraryCall('/api/library?character='+character.id);let pkg=data.package,preview=false;
    if(!pkg&&data.teacher){pkg=(await libraryCall('/api/library/review?character='+character.id)).draft;preview=true;}
-   banner.className='library-status'+(data.package?' is-ok':'')+(data.teacher?' is-teacher':'');
-   banner.replaceChildren(lc('strong',data.package?'Đang dùng học liệu đã duyệt, phiên bản '+data.revision:preview?'Bản nháp dành cho giáo viên, chưa công bố':'Hồ sơ đang chờ giáo viên duyệt'));
+   const reviewed=Boolean(data.package)&&data.reviewed!==false;
+   banner.className='library-status'+(reviewed?' is-ok':'')+(data.teacher?' is-teacher':'');
+   banner.replaceChildren(lc('strong',reviewed?'Đang dùng học liệu đã duyệt, phiên bản '+data.revision:data.package?'Đang dùng học liệu mặc định, chưa được giáo viên duyệt':preview?'Bản nháp dành cho giáo viên, chưa công bố':'Hồ sơ đang chờ giáo viên duyệt'));
+   if(data.package&&!reviewed)banner.append(lc('p','Em vẫn trò chuyện được. Hãy đối chiếu kỹ với nguồn gốc vì tư liệu chưa được thầy cô kiểm tra.'));
    if(!data.package)banner.append(lc('p','Khi thầy cô duyệt xong hồ sơ này, em mới trò chuyện được.'));
    if(data.teacher){const b=lc('button','Biên tập tư liệu','text-button');b.type='button';b.onclick=()=>document.querySelector('[data-view=teacher]').click();banner.append(b);}
    state.package=data.package||null;state.revision=data.revision||null;

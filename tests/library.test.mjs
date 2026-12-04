@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import worker from '../dist/server/index.js';
+import app from '../dist/server/index.js';
+// Các kiểm thử này mô phỏng danh tính do nền tảng gắn (AUTH_MODE=platform); đăng nhập riêng xem tests/auth.test.mjs.
+const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 import {seedPackage} from '../src/library-seed.js';
 import {validatePackage,temporalConflict,eligibleEvidence,groundedAnswer} from '../src/library.js';
 function setup(){const sql=new DatabaseSync(':memory:');for(const file of ['0000_submissions','0001_classroom','0002_reviewed_library'])sql.exec(fs.readFileSync('drizzle/'+file+'.sql','utf8'));
  const DB={prepare:q=>({bind:(...args)=>({first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})})})};
- const env={DB,TEACHER_EMAILS:'teacher@example.com'};
+ const env={DB,TEACHER_EMAILS:'teacher@example.com',REQUIRE_REVIEW:'1'};
  const call=async(path,body,user='teacher',origin='https://test.local')=>{const response=await worker.fetch(new Request('https://test.local'+path,{method:body===undefined?'GET':'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.com'},...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return {status:response.status,data:await response.json()};};return {sql,env,call};}
 test('All seed packages validate, quotes are short and chronology filters later evidence',()=>{for(const id of ['hai-ba-trung','ly-cong-uan','tran-hung-dao','nguyen-trai','quang-trung'])assert.equal(validatePackage(seedPackage(id),id).characterId,id);const context=eligibleEvidence(seedPackage('nguyen-trai'),'nt1423');assert.deepEqual(context.evidence.map(p=>p.id),['NT2-P1']);assert.ok(temporalConflict('Năm 1428 có gì?',1423));assert.ok(temporalConflict('Bạn dùng điện thoại?',1010));assert.equal(temporalConflict('Dời đô năm 1010?',1010),false);});
 test('Draft, review, publish, edit isolation, stale conflict, audit and withdrawal',async()=>{const {call,sql}=setup();try{

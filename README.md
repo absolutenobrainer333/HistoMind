@@ -4,7 +4,27 @@ Bản 0.4 gồm năm hồ sơ nhân vật, đối thoại theo học liệu đã
 
 ## Chạy cục bộ
 
-Node.js 22 trở lên. Chạy `npm run build`, `npm test`, `npm start`. Truy cập http://127.0.0.1:4173. Bản cục bộ không giả lập đăng nhập hoặc kho bài trên cloud; nộp bài chỉ hoạt động trên Site được xác thực.
+Node.js 22.13 trở lên (cần `node:sqlite`). Chạy `npm install`, `npm run build`, `npm test`, `npm start`. Truy cập http://127.0.0.1:4173.
+
+- Server dùng [Hono](https://hono.dev) (`src/worker.js`), build bằng esbuild thành `dist/server/index.js`. Cùng một bản build chạy được trên Node (`scripts/serve.mjs`, qua `@hono/node-server`) và trên Cloudflare Worker.
+- Dữ liệu lưu SQLite tại `data/histomind.sqlite` (đổi bằng `DB_FILE`). Migration trong `drizzle/` tự áp dụng khi khởi động.
+- `.env` được đọc tự động. Các biến: `PORT`, `HOST`, `DB_FILE`, `TEACHER_EMAILS`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `TTS_URL`, `TRUST_PROXY`.
+
+## Đăng nhập
+
+Mặc định (`AUTH_MODE` không đặt) ứng dụng tự quản lý tài khoản (`src/auth.js`, giao diện ở mục **Tài khoản**, `src/auth-client.js`):
+
+- Ai cũng đăng ký được bằng email và mật khẩu (8–128 ký tự). Email nằm trong `TEACHER_EMAILS` có vai trò giáo viên, các tài khoản khác là học sinh.
+- Mật khẩu băm PBKDF2-SHA256 (100.000 vòng, salt riêng). Phiên đăng nhập là cookie `hm_session` (HttpOnly, SameSite=Lax, Secure khi chạy HTTPS, 30 ngày). DB chỉ lưu SHA-256 của token.
+- API: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout` (chỉ nhận yêu cầu cùng Origin); `GET /api/session` cho biết trạng thái.
+- Mọi header `oai-authenticated-*` do trình duyệt gửi lên đều bị bỏ qua; danh tính chỉ lấy từ phiên hợp lệ. Giới hạn 20 lần đăng nhập / 10 lần đăng ký mỗi giờ cho mỗi email.
+- `AUTH_MODE=platform`: tin header danh tính do nền tảng (Sites) gắn, dùng khi deploy sau gateway xác thực. `npm start` từ chối chế độ này.
+
+## Học liệu chưa duyệt
+
+Hồ sơ nhân vật chưa được giáo viên công bố vẫn trò chuyện được bằng **học liệu mặc định** (`src/library-seed.js`). Giao diện ghi rõ "chưa được giáo viên duyệt" và câu trả lời ghi "Học liệu mặc định (chưa duyệt)". Khi giáo viên công bố, bản đã duyệt được dùng thay thế. Hồ sơ giáo viên đã **thu hồi** thì bị chặn. Đặt `REQUIRE_REVIEW=1` để quay lại quy tắc cũ: chỉ đối thoại khi đã có bản duyệt.
+
+Chia sẻ ra ngoài qua ngrok: chạy `TRUST_PROXY=1 npm start` rồi `ngrok http 4173`. `TRUST_PROXY=1` để server nhận biết HTTPS (kiểm tra Origin, cookie Secure). Lưu ý: ai có link cũng tự đăng ký được và dùng được Gemini theo quota của mỗi tài khoản.
 
 ## Triển khai
 
@@ -15,7 +35,7 @@ Biến môi trường máy chủ:
 - GEMINI_MODEL: model hỗ trợ generateContent và structured output; xác minh model khả dụng bằng khóa trước khi cấu hình.
 - TEACHER_EMAILS: danh sách email giáo viên phân cách bằng dấu phẩy, lưu secret.
 
-Sites xử lý đăng nhập và cung cấp header danh tính. Endpoint ghi bài dùng mã người dùng được xác thực; học sinh không thể chọn chủ sở hữu bài. Endpoint giáo viên kiểm tra email theo cấu hình máy chủ. Không mở máy chủ local ra mạng: nó không phải gateway xác thực và chỉ phục vụ loopback.
+Khi deploy trên Sites: chạy migration `0003_auth` cho D1. Nếu dùng đăng nhập của Sites thì đặt `AUTH_MODE=platform`; nếu không, ứng dụng dùng đăng nhập email + mật khẩu ở trên. Endpoint ghi bài dùng mã người dùng được xác thực; học sinh không thể chọn chủ sở hữu bài. Endpoint giáo viên kiểm tra email theo cấu hình máy chủ. Không mở máy chủ local ra mạng: nó không phải gateway xác thực và chỉ phục vụ loopback.
 
 ## Dữ liệu
 
@@ -53,7 +73,7 @@ Bản riêng tư hiện chỉ cấp quyền cho chủ sở hữu. Không đổi 
 - Migration 0002 thêm gói học liệu và nhật ký phiên bản. Mỗi lần sửa/công bố/thu hồi lưu snapshot cùng định danh người biên tập; cập nhật đồng thời bị từ chối để tránh ghi đè. Không xóa hay chuyển bài nộp cũ. Chưa có nút khôi phục phiên bản cũ.
 - Trích Chiếu dời đô trong nguồn bảo tàng là bản dịch được đăng lại; nguồn chưa nêu dịch giả/ấn bản nên không gán thêm thông tin. Ảnh bản đồ độ phân giải thấp được giữ nguyên, không tạo thêm chi tiết bằng AI.
 
-Kiểm tra phát hành 0.4: build thành công, 32/32 kiểm thử đạt, npm audit không báo lỗ hổng tại thời điểm kiểm tra. Chưa xác minh Gemini bằng khóa thật và chưa hoàn tất kiểm tra hình ảnh trong trình duyệt thật.
+Kiểm tra phát hành 0.4: build thành công, 32/32 kiểm thử đạt (bản thêm đăng nhập Hono: 51/51), npm audit không báo lỗ hổng tại thời điểm kiểm tra. Chưa xác minh Gemini bằng khóa thật và chưa hoàn tất kiểm tra hình ảnh trong trình duyệt thật.
 
 ## Giọng đọc nhân vật (VieNeu-TTS)
 

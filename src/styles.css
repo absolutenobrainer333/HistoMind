@@ -326,3 +326,6 @@ dialog .source-card+.source-card{margin-top:var(--s3)}
  #worksheet{display:block!important}
  textarea{height:auto;min-height:130px}
 }
+
+.auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s5)}
+.auth-form .primary{width:100%}
