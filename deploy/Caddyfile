@@ -1,7 +1,12 @@
-# Caddy làm cổng web cho HistoMind.
-# Chưa có tên miền: phục vụ HTTP qua IP (khối :80).
-# Có tên miền: thay ":80" bằng tên miền (vd. histomind.flycody.cloud), Caddy tự lấy chứng chỉ HTTPS.
-:80 {
+# Caddy làm cổng web cho HistoMind: tự lấy và gia hạn chứng chỉ HTTPS (Let's Encrypt) cho tên miền,
+# tự chuyển http:// sang https://. Bản ghi DNS A phải trỏ về VPS ở chế độ "DNS only" (Cloudflare đám mây xám).
+histomind.flycody.cloud {
 	encode gzip
+	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy 127.0.0.1:4173
+}
+
+# Truy cập bằng IP: chuyển sang tên miền.
+http://221.121.0.139 {
+	redir https://histomind.flycody.cloud{uri} permanent
 }
