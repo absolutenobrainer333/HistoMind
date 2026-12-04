@@ -10,7 +10,7 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
 fi
 
 echo "== Gửi mã nguồn $REV lên $HOST"
-git archive --format=tar HEAD | ssh "$HOST" "set -e; rm -rf /opt/histomind/app.new; mkdir -p /opt/histomind/app.new; tar -x -C /opt/histomind/app.new"
+git -c core.autocrlf=false archive --format=tar HEAD | ssh "$HOST" "set -e; rm -rf /opt/histomind/app.new; mkdir -p /opt/histomind/app.new; tar -x -C /opt/histomind/app.new"
 
 ssh "$HOST" "REV=$REV sh -s" <<'EOF'
 set -eu
