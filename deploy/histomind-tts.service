@@ -1,0 +1,37 @@
+[Unit]
+Description=HistoMind giọng đọc VieNeu-TTS (CPU, int8)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=histomind-tts
+Group=histomind-tts
+WorkingDirectory=/opt/histomind/app
+Environment=TTS_PORT=8765
+Environment=VIENEU_MODE=v3turbo
+Environment=VIENEU_PRECISION=int8
+Environment=HF_HOME=/var/lib/histomind-tts/hf
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=/opt/histomind-tts/.venv/bin/python /opt/histomind/app/tts-server/server.py
+Restart=always
+RestartSec=5
+
+# Ưu tiên thấp hơn app web để trang vẫn mượt khi đang sinh giọng; giới hạn RAM.
+Nice=10
+CPUWeight=50
+MemoryMax=2G
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/histomind-tts
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

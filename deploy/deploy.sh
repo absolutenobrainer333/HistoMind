@@ -34,6 +34,13 @@ systemctl enable --now histomind-backup.timer >/dev/null
 systemctl enable histomind >/dev/null
 systemctl restart histomind
 systemctl reload caddy || systemctl restart caddy
+# Giọng đọc: chỉ khởi động lại khi mã máy chủ giọng đọc đổi (nạp model mất khoảng 20–40 giây).
+if [ -x /opt/histomind-tts/.venv/bin/python ]; then
+  install -m 644 app/deploy/histomind-tts.service /etc/systemd/system/
+  systemctl daemon-reload
+  systemctl enable histomind-tts >/dev/null
+  if ! systemctl is-active -q histomind-tts || ! cmp -s app/tts-server/server.py app.old/tts-server/server.py; then systemctl restart histomind-tts; fi
+fi
 sleep 2
 systemctl is-active histomind
 curl -fsS -o /dev/null -w "Trang chủ: HTTP %{http_code}\n" http://127.0.0.1:4173/

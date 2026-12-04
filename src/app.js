@@ -56,7 +56,7 @@ prompts.forEach(p=>{const b=element('button',p,'chip');b.type='button';b.onclick
 
 // Chế độ trả lời
 const autoSpeak=autoSpeakToggle($('.mode-choice'));
-const modeHelp={gemini:'Câu hỏi được gửi tới dịch vụ AI của Google. Đừng ghi họ tên hay số điện thoại.',sample:'Không dùng AI: nhân vật chỉ dẫn lại nguyên văn tư liệu. Đừng ghi họ tên hay số điện thoại.'};
+const modeHelp={sample:'Không dùng AI: nhân vật chỉ dẫn lại nguyên văn tư liệu.'};
 function updateModeHelp(){$('#mode-status').textContent=modeHelp[$('#chat-mode').value]||'';}
 $('#chat-mode').addEventListener('change',updateModeHelp);updateModeHelp();
 window.addEventListener('pagehide',stopSpeaking);
