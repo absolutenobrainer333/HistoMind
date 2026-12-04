@@ -8,7 +8,7 @@ import worker from '../dist/server/index.js';
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,5));}assert.ok(fn(),'UI did not reach expected state');}
 test('Teacher reviews and publishes; student reads phase evidence and quote; withdrawal stops dialogue',async()=>{
  const sql=new DatabaseSync(':memory:'),windows=[];
- for(const f of ['0000_submissions','0001_classroom','0002_reviewed_library'])sql.exec(await fs.readFile('drizzle/'+f+'.sql','utf8'));
+ for(const f of ['0000_submissions','0001_classroom','0002_reviewed_library','0003_quiz'])sql.exec(await fs.readFile('drizzle/'+f+'.sql','utf8'));
  const DB={prepare:q=>({bind:(...a)=>({first:async()=>sql.prepare(q).get(...a)||null,all:async()=>({results:sql.prepare(q).all(...a)}),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...a).changes)}})})})};
  async function page(user){
   const dom=new JSDOM(await fs.readFile('src/index.html','utf8'),{url:'https://school.test/',runScripts:'outside-only'}),w=dom.window;windows.push(w);w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.confirm=()=>true;

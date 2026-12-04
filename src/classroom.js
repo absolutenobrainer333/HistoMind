@@ -1,5 +1,7 @@
 import {characters} from './characters.js';
 import {teacherAccess,boundedJSON,allowance} from './production.js';
+import {readPublished} from './library.js';
+import {quizValidate,quizAttachSources,quizPublic,quizGrade,quizReview} from './quiz.js';
 const classJSON=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const writingKeys=['initial','evidence','perspectives','conclusion'];
 const validText=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.length<=max;
@@ -7,7 +9,7 @@ async function pupilCode(user){const digest=await crypto.subtle.digest('SHA-256'
 function publicWork(w){if(!w)return null;const {user_id,...safe}=w;return {...safe,scores:w.scores?JSON.parse(w.scores):null};}
 export async function classroomRoutes(request,env){
  const url=new URL(request.url),path=url.pathname;
- if(!/^\/api\/(classes|assignments|works)(\/|$)/.test(path))return null;
+ if(!/^\/api\/(classes|assignments|works|attempts)(\/|$)/.test(path))return null;
  const user=request.headers.get('oai-authenticated-user-id'),isTeacher=teacherAccess(request,env);
  if(!user)return classJSON({error:'Vui lòng đăng nhập để sử dụng lớp học.'},401);
  if(!env.DB)return classJSON({error:'Kho dữ liệu lớp học chưa sẵn sàng.'},503);
@@ -57,22 +59,52 @@ export async function classroomRoutes(request,env){
     await run('UPDATE classrooms SET archived=? WHERE id=?',data.archived?1:0,c.id);return classJSON({saved:true});
    }
    if(request.method!=='GET'||cm[2])return classJSON({error:'Phương thức không hợp lệ.'},405);
-   const tasks=await all('SELECT a.*, (SELECT COUNT(*) FROM assignment_works w WHERE w.assignment_id=a.id) AS submitted_count, (SELECT COUNT(*) FROM assignment_works w WHERE w.assignment_id=a.id AND w.graded_at IS NOT NULL) AS graded_count FROM assignments a WHERE a.class_id=? ORDER BY a.created_at DESC',c.id);
+   const tasks=await all("SELECT a.*, (SELECT COUNT(*) FROM assignment_works w WHERE w.assignment_id=a.id) AS submitted_count, (SELECT COUNT(*) FROM assignment_works w WHERE w.assignment_id=a.id AND w.graded_at IS NOT NULL) AS graded_count, (SELECT COUNT(*) FROM quiz_attempts q WHERE q.assignment_id=a.id AND q.status='submitted') AS quiz_count FROM assignments a WHERE a.class_id=? ORDER BY a.created_at DESC",c.id);
    const mine=await all('SELECT assignment_id,scores,graded_at,submitted_at FROM assignment_works WHERE user_id=? AND assignment_id IN (SELECT id FROM assignments WHERE class_id=?)',user,c.id);
+   const myQuiz=await all('SELECT assignment_id,score,total,status FROM quiz_attempts WHERE user_id=? AND assignment_id IN (SELECT id FROM assignments WHERE class_id=?)',user,c.id);
    const members=c.owner?await all('SELECT learner_code,joined_at FROM class_members WHERE class_id=? ORDER BY joined_at',c.id):undefined;
-   return classJSON({class:{id:c.id,name:c.name,archived:c.archived,owner:c.owner,member:c.member,...(c.owner?{joinCode:c.join_code}:{} )},members,assignments:tasks.map(a=>{const own=mine.find(w=>w.assignment_id===a.id);return {...a,...(!c.owner?{submitted_count:undefined,graded_count:undefined}:{}),myStatus:own?(own.graded_at?'graded':'submitted'):'empty',myScore:own?.scores?JSON.parse(own.scores).reduce((s,v)=>s+v,0):null};})});
+   return classJSON({class:{id:c.id,name:c.name,archived:c.archived,owner:c.owner,member:c.member,...(c.owner?{joinCode:c.join_code}:{} )},members,assignments:tasks.map(({quiz_json,quiz_count,...a})=>{
+    if(quiz_json){const quiz=JSON.parse(quiz_json),own=myQuiz.find(q=>q.assignment_id===a.id);
+     return {...a,hasQuiz:true,questionCount:quiz.questions.length,...(c.owner?{submitted_count:quiz_count,graded_count:quiz_count}:{submitted_count:undefined,graded_count:undefined}),myStatus:own?(own.status==='submitted'?'quiz_done':'quiz_reopened'):'empty',myScore:own?.status==='submitted'?own.score:null,myTotal:own?.status==='submitted'?own.total:null};}
+    const own=mine.find(w=>w.assignment_id===a.id);return {...a,hasQuiz:false,...(!c.owner?{submitted_count:undefined,graded_count:undefined}:{}),myStatus:own?(own.graded_at?'graded':'submitted'):'empty',myScore:own?.scores?JSON.parse(own.scores).reduce((s,v)=>s+v,0):null};})});
   }
   if(path==='/api/assignments'&&request.method==='POST'){
    const c=await classAccess(data.classId);if(!c?.owner)return classJSON({error:'Chỉ giáo viên phụ trách được giao nhiệm vụ.'},403);
    if(c.archived)return classJSON({error:'Hãy mở lại lớp trước khi giao nhiệm vụ.'},409);
    if(!validText(data.title,1,160)||!validText(data.instructions,1,5000)||!characters.some(x=>x.id===data.characterId))return classJSON({error:'Kiểm tra tiêu đề, yêu cầu và nhân vật.'},400);
    let due=null;if(data.dueAt!==null&&data.dueAt!==undefined&&data.dueAt!==''){const t=typeof data.dueAt==='string'?Date.parse(data.dueAt):NaN;if(!Number.isFinite(t)||t<=Date.now())return classJSON({error:'Hạn nộp phải là thời điểm trong tương lai.'},400);due=new Date(t).toISOString();}
-   const id=crypto.randomUUID();await run('INSERT INTO assignments (id,class_id,title,instructions,character_id,due_at,created_at) VALUES (?,?,?,?,?,?,?)',id,c.id,data.title.trim(),data.instructions.trim(),data.characterId,due,now);
+   let quizJson=null;
+   if(data.quiz!==undefined&&data.quiz!==null){let quiz;try{quiz=quizValidate(data.quiz);}catch(e){return classJSON({error:e.message},400);}const published=await readPublished(db,data.characterId);quizJson=JSON.stringify(quizAttachSources(quiz,published?.package));}
+   const id=crypto.randomUUID();await run('INSERT INTO assignments (id,class_id,title,instructions,character_id,due_at,created_at,quiz_json) VALUES (?,?,?,?,?,?,?,?)',id,c.id,data.title.trim(),data.instructions.trim(),data.characterId,due,now,quizJson);
    return classJSON({id},201);
   }
-  const am=path.match(/^\/api\/assignments\/([^/]+)(?:\/(submit|works))?$/);
-  if(am){const a=await first('SELECT * FROM assignments WHERE id=?',am[1]);const c=a?await classAccess(a.class_id):null;if(!a||!c)return classJSON({error:'Không tìm thấy nhiệm vụ hoặc bạn chưa tham gia lớp.'},404);
-   if(!am[2]&&request.method==='GET'){const own=await first('SELECT * FROM assignment_works WHERE assignment_id=? AND user_id=?',a.id,user);return classJSON({assignment:a,className:c.name,owner:c.owner,member:c.member,archived:Boolean(c.archived),work:publicWork(own)});}
+  const am=path.match(/^\/api\/assignments\/([^/]+)(?:\/(submit|works|quiz|attempts))?$/);
+  if(am){const row=await first('SELECT * FROM assignments WHERE id=?',am[1]);const c=row?await classAccess(row.class_id):null;if(!row||!c)return classJSON({error:'Không tìm thấy nhiệm vụ hoặc bạn chưa tham gia lớp.'},404);
+   const {quiz_json,...a}=row,quiz=quiz_json?JSON.parse(quiz_json):null;
+   if(!am[2]&&request.method==='GET'){
+    const own=await first('SELECT * FROM assignment_works WHERE assignment_id=? AND user_id=?',a.id,user);
+    const attempt=quiz?await first('SELECT id,answers_json,score,total,late,status,revision,submitted_at FROM quiz_attempts WHERE assignment_id=? AND user_id=?',a.id,user):null;
+    const done=attempt?.status==='submitted';
+    const quizView=!quiz?null:c.owner?{...quizReview(quiz,null),full:true}:done?quizReview(quiz,JSON.parse(attempt.answers_json)):quizPublic(quiz);
+    return classJSON({assignment:a,className:c.name,owner:c.owner,member:c.member,archived:Boolean(c.archived),work:publicWork(own),quiz:quizView,attempt:attempt?{score:attempt.score,total:attempt.total,late:Boolean(attempt.late),status:attempt.status,submitted_at:attempt.submitted_at}:null});
+   }
+   if(am[2]==='quiz'&&request.method==='POST'){
+    if(!quiz)return classJSON({error:'Nhiệm vụ này không có quiz.'},404);
+    if(!c.member)return classJSON({error:'Hãy tham gia lớp trước khi làm quiz.'},403);
+    if(c.archived)return classJSON({error:'Lớp đã đóng, không nhận thêm bài.'},409);
+    let graded;try{graded=quizGrade(quiz,data.answers);}catch(e){return classJSON({error:e.message},400);}
+    const late=a.due_at&&now>a.due_at?1:0,code=await pupilCode(user);
+    const result=await run("INSERT INTO quiz_attempts (id,assignment_id,user_id,learner_code,answers_json,score,total,late,status,submitted_at) VALUES (?,?,?,?,?,?,?,?,'submitted',?) ON CONFLICT(assignment_id,user_id) DO UPDATE SET answers_json=excluded.answers_json,score=excluded.score,total=excluded.total,late=excluded.late,status='submitted',submitted_at=excluded.submitted_at,revision=quiz_attempts.revision+1 WHERE quiz_attempts.status='reopened'",crypto.randomUUID(),a.id,user,code,JSON.stringify(data.answers),graded.score,graded.total,late,now);
+    if(!result.meta?.changes)return classJSON({error:'Em đã nộp quiz này. Giáo viên cần cho làm lại thì em mới nộp lần nữa.'},409);
+    return classJSON({saved:true,score:graded.score,total:graded.total,late:Boolean(late),learnerCode:code,submittedAt:now,review:quizReview(quiz,data.answers)});
+   }
+   if(am[2]==='attempts'&&request.method==='GET'){
+    if(!c.owner)return classJSON({error:'Chỉ giáo viên phụ trách được xem kết quả của lớp.'},403);
+    const page=Number(url.searchParams.get('page')||0);if(!Number.isSafeInteger(page)||page<0||page>10000)return classJSON({error:'Trang không hợp lệ.'},400);
+    const rows=await all('SELECT id,learner_code,answers_json,score,total,late,status,revision,submitted_at FROM quiz_attempts WHERE assignment_id=? ORDER BY learner_code LIMIT 50 OFFSET ?',a.id,page*50);
+    const count=await first('SELECT COUNT(*) AS total FROM quiz_attempts WHERE assignment_id=?',a.id);
+    return classJSON({quiz,attempts:rows.map(({answers_json,late,...r})=>({...r,late:Boolean(late),answers:JSON.parse(answers_json)})),total:count.total,page});
+   }
    if(am[2]==='works'&&request.method==='GET'){
     if(!c.owner)return classJSON({error:'Chỉ giáo viên phụ trách được xem bài của lớp.'},403);
     const page=Number(url.searchParams.get('page')||0);if(!Number.isSafeInteger(page)||page<0||page>10000)return classJSON({error:'Trang không hợp lệ.'},400);
@@ -81,6 +113,7 @@ export async function classroomRoutes(request,env){
     return classJSON({assignment:a,works:rows.map(publicWork),total:count.total,page});
    }
    if(am[2]==='submit'&&request.method==='POST'){
+    if(quiz)return classJSON({error:'Nhiệm vụ này làm bằng quiz, không nhận bài tự luận.'},409);
     if(!c.member)return classJSON({error:'Hãy tham gia lớp trước khi nộp bài. Giáo viên có thể dùng mã lớp để tự nghiệm thu.'},403);
     if(c.archived)return classJSON({error:'Lớp đã đóng, không nhận thêm bài.'},409);
     if(writingKeys.some(k=>!validText(data[k],0,5000))||!data.conclusion.trim())return classJSON({error:'Hãy viết kết luận; mỗi mục tối đa 5.000 ký tự.'},400);
@@ -90,6 +123,15 @@ export async function classroomRoutes(request,env){
     return classJSON({saved:true,learnerCode:code,updatedAt:now,late:Boolean(a.due_at&&now>a.due_at)});
    }
    return classJSON({error:'Phương thức không hợp lệ.'},405);
+  }
+  const qm=path.match(/^\/api\/attempts\/([^/]+)\/reopen$/);
+  if(qm&&request.method==='POST'){
+   const q=await first('SELECT q.id,q.revision,a.class_id FROM quiz_attempts q JOIN assignments a ON a.id=q.assignment_id WHERE q.id=?',qm[1]);const c=q?await classAccess(q.class_id):null;
+   if(!c?.owner)return classJSON({error:'Bạn không có quyền cho làm lại bài này.'},403);
+   if(!Number.isSafeInteger(data.revision)||data.revision<1)return classJSON({error:'Phiên bản bài không hợp lệ.'},400);
+   const result=await run("UPDATE quiz_attempts SET status='reopened',revision=revision+1 WHERE id=? AND revision=? AND status='submitted'",q.id,data.revision);
+   if(!result.meta?.changes)return classJSON({error:'Bài đã thay đổi. Hãy tải lại danh sách.'},409);
+   return classJSON({saved:true});
   }
   const wm=path.match(/^\/api\/works\/([^/]+)\/(grade|reopen)$/);
   if(wm&&request.method==='POST'){
