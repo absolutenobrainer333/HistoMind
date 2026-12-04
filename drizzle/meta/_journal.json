@@ -26,8 +26,15 @@
     {
       "idx": 3,
       "version": "6",
-      "when": 1795124800000,
-      "tag": "0003_auth",
+      "when": 1796342400000,
+      "tag": "0003_quiz",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796428800000,
+      "tag": "0004_auth",
       "breakpoints": true
     }
   ]

@@ -10,7 +10,7 @@ for (const file of await fs.readdir('src/fonts')) if (file.endsWith('.woff2')) a
 assets['/index.html'] = {body: await fs.readFile('src/index.html', 'utf8'), type: text('text/html')};
 assets['/styles.css'] = {body: await fs.readFile('src/styles.css', 'utf8'), type: text('text/css')};
 // Module chạy trên trình duyệt (phục vụ nguyên bản, import lẫn nhau bằng đường dẫn tương đối).
-for (const file of ['app.js', 'content.js', 'characters.js', 'production-client.js', 'library-client.js', 'speech-client.js', 'classroom-client.js', 'auth-client.js'])
+for (const file of ['app.js', 'content.js', 'characters.js', 'production-client.js', 'library-client.js', 'speech-client.js', 'classroom-client.js', 'auth-client.js', 'quiz-client.js', 'quiz-view.js', 'quiz-editor.js'])
   assets['/' + file] = {body: await fs.readFile('src/' + file, 'utf8'), type: text('text/javascript')};
 
 const virtualAssets = {

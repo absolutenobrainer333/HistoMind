@@ -15,7 +15,7 @@ const {DB, applied} = openDatabase(process.env.DB_FILE || 'data/histomind.sqlite
 if (applied.length) console.log('Đã áp dụng migration: ' + applied.join(', '));
 
 const env = {};
-for (const key of ['TEACHER_EMAILS', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'TTS_URL', 'TTS_VOICES', 'AUTH_MODE', 'REQUIRE_REVIEW'])
+for (const key of ['TEACHER_EMAILS', 'GEMINI_API_KEY', 'GEMINI_MODEL', 'TTS_URL', 'TTS_VOICES', 'AUTH_MODE', 'REQUIRE_REVIEW', 'GEMINI_QUIZ_MODEL', 'GEMINI_THINKING_LEVEL', 'GEMINI_TIMEOUT_MS'])
   if (process.env[key]) env[key] = process.env[key];
 env.DB = DB;
 if (env.AUTH_MODE === 'platform') {

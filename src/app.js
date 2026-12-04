@@ -24,21 +24,19 @@ $('.character-profile>img').src=portrait;$('.character-profile>img').alt='Hình 
 $('.character-profile h2').textContent=character.name;$('.character-title').textContent=character.topic+', năm '+character.year;
 $('.profile-intro').textContent=character.intro;
 $('.character-profile .primary').textContent='Trò chuyện với '+character.name;
-$('#initial').placeholder='Em đã biết gì về '+character.topic.charAt(0).toLowerCase()+character.topic.slice(1)+'?';
 $$('#teacher .paper p').forEach(p=>{if(p.textContent.startsWith('Giới hạn:'))p.textContent='Giới hạn: đối thoại chỉ dùng các đoạn tư liệu đã được giáo viên duyệt và phù hợp mốc thời gian. Nguồn có thật không có nghĩa là mọi diễn giải của AI đều đúng.';});
 
 // Màn hình trống: thẻ hồ sơ gọn
 function renderWelcome(){const w=element('section',null,'welcome');w.setAttribute('aria-label','Giới thiệu nhân vật');const body=element('div');body.append(element('h2',character.name),element('p',character.era+', năm '+character.year,'welcome-meta'),element('p',character.intro,'welcome-intro'),element('small','Ảnh minh họa do AI vẽ, không phải chân dung thật.'));w.append(image(portrait,'',112),body);$('#messages').append(w);}
 renderWelcome();
 
-// Lưu trữ phiếu học tập
+// Lưu lựa chọn của mục Kiểm chứng trên máy
 const assignmentId=new URLSearchParams(location.search).get('assignment');
 const storageKey=assignmentId?'histomind-assignment-'+assignmentId+'-'+character.id:(character.id==='ly-cong-uan'?'histomind-v1':'histomind-v1-'+character.id);
-let state={initial:'',evidence:'',perspectives:'',conclusion:'',choices:{}},busy=false;
-try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&typeof saved==='object'){for(const key of ['initial','evidence','perspectives','conclusion'])if(typeof saved[key]==='string')state[key]=saved[key].slice(0,5000);if(saved.choices&&typeof saved.choices==='object')state.choices=saved.choices;}}catch{toast('Không đọc được bài làm đã lưu. Em vẫn có thể viết và tải phiếu.');}
+let state={choices:{}},busy=false;
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved?.choices&&typeof saved.choices==='object')state.choices=saved.choices;}catch{/* bỏ qua dữ liệu hỏng */}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),4500);}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));$('#save-status').textContent='Đã lưu trên máy này.';}catch{$('#save-status').textContent='Không lưu được trên trình duyệt. Hãy tải phiếu về để giữ bài.';}progress();}
-function progress(){const count=['initial','evidence','perspectives','conclusion'].filter(k=>state[k].trim()).length;$('#progress').textContent='Đã viết '+count+'/4 mục';}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{/* trình duyệt chặn lưu */}}
 
 // Điều hướng
 const views=['dialogue','context','verify','worksheet','teacher','classroom','account'];
@@ -103,20 +101,11 @@ const choices=[['fact','Dữ kiện'],['interpretation','Diễn giải'],['simul
 quiz.forEach((item,i)=>{const f=element('fieldset');f.append(element('legend','Phát biểu '+(i+1)),element('p',item.text));choices.forEach(([value,label])=>{const l=element('label');const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=value;input.required=true;input.checked=state.choices[i]===value;input.addEventListener('change',()=>{state.choices[i]=value;save();$('#quiz-result').textContent='';$$('.feedback').forEach(e=>e.textContent='');});l.append(input,document.createTextNode(label));f.append(l);});const feedback=element('div',null,'feedback');feedback.id='feedback-'+i;f.append(feedback);$('#quiz-list').append(f);});
 $('#quiz-form').onsubmit=event=>{event.preventDefault();let score=0;quiz.forEach((q,i)=>{const correct=state.choices[i]===q.answer;if(correct)score++;$('#feedback-'+i).textContent=(correct?'Đúng. ':'Chưa đúng. ')+q.why;});$('#quiz-result').textContent='Đúng '+score+'/3 câu';};
 
-// Phiếu học tập
-$$('[data-save]').forEach(input=>{input.value=state[input.dataset.save];input.addEventListener('input',()=>{state[input.dataset.save]=input.value;save();});});
-if(['initial','evidence','perspectives','conclusion'].some(k=>state[k]))$('#save-status').textContent='Đã mở lại bài em viết trên máy này.';
-function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-const fields=[['initial','Nhận định ban đầu'],['evidence','Bằng chứng và giới hạn'],['perspectives','Góc nhìn khác'],['conclusion','Kết luận sau khi đối chiếu']];
-$('#export').onclick=()=>download('HISTOMIND — PHIẾU HỌC TẬP\nChủ đề: '+character.topic+'\nPhiếu luyện tập, không phải kết quả nghiên cứu.\n\n'+fields.map(([key,label])=>label+'\n'+(state[key]||'(Chưa viết)')).join('\n\n')+'\n\nNguồn tham khảo\n'+sources.map(s=>s.id+': '+s.title+'\n'+s.url).join('\n\n'),'HistoMind-'+character.id+'-phieu-hoc-tap.txt','text/plain;charset=utf-8');
-function csvCell(value){const text=/^[\s]*[=+@-]/.test(value)?"'"+value:value;return '"'+text.replaceAll('"','""')+'"';}
-$('#export-csv').onclick=()=>download('\uFEFF'+[[csvCell('Nhân vật'),...fields.map(([,label])=>csvCell(label))].join(','),[csvCell(character.name),...fields.map(([key])=>csvCell(state[key]))].join(',')].join('\r\n'),'HistoMind-'+character.id+'-phieu-hien-tai.csv','text/csv;charset=utf-8');
-$('#clear').onclick=()=>{if(!confirm('Xóa phiếu học tập và lựa chọn luyện tập trên máy này?'))return;state={initial:'',evidence:'',perspectives:'',conclusion:'',choices:{}};$$('[data-save]').forEach(e=>e.value='');$$('#quiz-form input').forEach(e=>e.checked=false);$$('.feedback').forEach(e=>e.textContent='');$('#quiz-result').textContent='';save();toast('Đã xóa phiếu và lựa chọn luyện tập.');};
 
 // Trạng thái AI và quyền giáo viên
 fetch('/api/status').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.enabled){const option=$('#chat-mode option[value="gemini"]');option.disabled=false;option.textContent='Đối thoại có AI hỗ trợ';}}).catch(()=>{});
 fetch('/api/session').then(r=>r.ok?r.json():null).then(s=>{if(s?.teacher)$('.teacher-link').hidden=false;if(s?.tts)enableServerVoice(true);}).catch(()=>{});
-window.addEventListener('hashchange',()=>view(location.hash.slice(1)));view(location.hash.slice(1)||'dialogue',false);progress();
+window.addEventListener('hashchange',()=>view(location.hash.slice(1)));view(location.hash.slice(1)||'dialogue',false);
 
 // Lược đồ lịch sử
 const historicalMaps={
@@ -151,5 +140,5 @@ zoom.onclick=()=>{const enlarged=mapViewport.classList.toggle('zoomed');zoom.set
 mapDialog.addEventListener('close',()=>{mapViewport.classList.remove('zoomed');zoom.textContent='Phóng lớn 2 lần';zoom.setAttribute('aria-pressed','false');mapOpener.focus();});
 
 // Học liệu theo giai đoạn
-const study=initializeStudy(character,items=>{sources=items;$('#evidence').placeholder=items.length?'Nguồn '+items.map(s=>s.id).join(', ')+' hỗ trợ nhận định nào? Nguồn chưa cho biết điều gì?':'';});
+const study=initializeStudy(character,items=>{sources=items;});
 initializeReview(characters);

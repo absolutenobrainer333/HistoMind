@@ -35,7 +35,7 @@ Biến môi trường máy chủ:
 - GEMINI_MODEL: model hỗ trợ generateContent và structured output; xác minh model khả dụng bằng khóa trước khi cấu hình.
 - TEACHER_EMAILS: danh sách email giáo viên phân cách bằng dấu phẩy, lưu secret.
 
-Khi deploy trên Sites: chạy migration `0003_auth` cho D1. Nếu dùng đăng nhập của Sites thì đặt `AUTH_MODE=platform`; nếu không, ứng dụng dùng đăng nhập email + mật khẩu ở trên. Endpoint ghi bài dùng mã người dùng được xác thực; học sinh không thể chọn chủ sở hữu bài. Endpoint giáo viên kiểm tra email theo cấu hình máy chủ. Không mở máy chủ local ra mạng: nó không phải gateway xác thực và chỉ phục vụ loopback.
+Khi deploy trên Sites: chạy migration `0003_quiz` và `0004_auth` cho D1. Nếu dùng đăng nhập của Sites thì đặt `AUTH_MODE=platform`; nếu không, ứng dụng dùng đăng nhập email + mật khẩu ở trên. Endpoint ghi bài dùng mã người dùng được xác thực; học sinh không thể chọn chủ sở hữu bài. Endpoint giáo viên kiểm tra email theo cấu hình máy chủ. Không mở máy chủ local ra mạng: nó không phải gateway xác thực và chỉ phục vụ loopback.
 
 ## Dữ liệu
 
@@ -93,3 +93,12 @@ Cài lần đầu (Python 3.10–3.13, khoảng vài trăm MB model tải về k
     tts-server/.venv/Scripts/python -m pip install -r tts-server/requirements.txt
 
 Chạy song song với ứng dụng: `npm run tts` (máy chủ ở http://127.0.0.1:8765, nạp model mất khoảng 30–40 giây). Ứng dụng gọi qua `/api/tts` khi biến `TTS_URL` được đặt (bản demo mặc định `http://127.0.0.1:8765`). Khi máy chủ giọng đọc không chạy, ứng dụng tự dùng giọng tiếng Việt của trình duyệt (không dùng giọng Google). VieNeu mặc định chèn watermark vào âm thanh để đánh dấu giọng do AI tạo.
+
+## Quiz của nhiệm vụ (thay Phiếu học tập)
+
+Mỗi nhiệm vụ giáo viên giao có một quiz trắc nghiệm 5–10 câu. Khi giáo viên chọn nhân vật trong form "Giao nhiệm vụ", AI tự tạo quiz từ các đoạn tư liệu đã duyệt của nhân vật; giáo viên đọc lại, sửa, thêm hoặc xóa câu rồi mới giao. Chỉ giáo viên gọi được chức năng tạo quiz (`POST /api/quiz/generate`, tối đa 20 lần mỗi giờ).
+
+- Máy chủ loại câu AI tạo nếu: căn cứ không có trong học liệu, nhắc năm hay từ ngữ sau mốc thời gian, nêu năm/con số không có trong đoạn căn cứ, trích dẫn không khớp, lựa chọn trùng. Thứ tự lựa chọn được xáo lại. Thiếu câu thì thử tạo lại một lần.
+- Đề được lưu cố định cùng nhiệm vụ (`assignments.quiz_json`, migration `0003_quiz.sql`). Học sinh không nhận được đáp án trước khi nộp; máy chủ chấm và khóa bài (`quiz_attempts`). Giáo viên xem điểm, cho làm lại, xuất CSV.
+- Model: `GEMINI_QUIZ_MODEL` (mặc định `gemini-3.5-flash-lite`). Khi không có AI, giáo viên vẫn tự soạn quiz được.
+- Nhiệm vụ cũ dạng tự luận và bài đã nộp vẫn xem được (chỉ đọc); không nhận bài tự luận mới cho nhiệm vụ có quiz.

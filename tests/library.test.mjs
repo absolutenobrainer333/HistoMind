@@ -7,7 +7,7 @@ import app from '../dist/server/index.js';
 const worker={fetch:(request,env={})=>app.fetch(request,{AUTH_MODE:'platform',...env})};
 import {seedPackage} from '../src/library-seed.js';
 import {validatePackage,temporalConflict,eligibleEvidence,groundedAnswer} from '../src/library.js';
-function setup(){const sql=new DatabaseSync(':memory:');for(const file of ['0000_submissions','0001_classroom','0002_reviewed_library'])sql.exec(fs.readFileSync('drizzle/'+file+'.sql','utf8'));
+function setup(){const sql=new DatabaseSync(':memory:');for(const file of ['0000_submissions','0001_classroom','0002_reviewed_library','0003_quiz'])sql.exec(fs.readFileSync('drizzle/'+file+'.sql','utf8'));
  const DB={prepare:q=>({bind:(...args)=>({first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:async()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})})})};
  const env={DB,TEACHER_EMAILS:'teacher@example.com',REQUIRE_REVIEW:'1'};
  const call=async(path,body,user='teacher',origin='https://test.local')=>{const response=await worker.fetch(new Request('https://test.local'+path,{method:body===undefined?'GET':'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.com'},...(body===undefined?{}:{body:JSON.stringify(body)})}),env);return {status:response.status,data:await response.json()};};return {sql,env,call};}

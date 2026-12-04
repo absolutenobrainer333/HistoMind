@@ -7,12 +7,13 @@ import {dialogueRoutes} from './dialogue.js';
 import {productionRoutes} from './production.js';
 import {classroomRoutes} from './classroom.js';
 import {ttsRoutes} from './tts.js';
+import {quizRoutes} from './quiz.js';
 
 const headers = {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin'};
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://lms.vcmi.edu.vn https://thuvientinh.quangngai.gov.vn; object-src 'none'; base-uri 'self'; form-action 'self'";
 
 // Các module nghiệp vụ: mỗi hàm trả Response nếu xử lý đường dẫn đó, ngược lại trả null.
-const apiModules = [libraryRoutes, classroomRoutes, ttsRoutes, productionRoutes, dialogueRoutes];
+const apiModules = [libraryRoutes, classroomRoutes, ttsRoutes, quizRoutes, productionRoutes, dialogueRoutes];
 
 const app = new Hono();
 
