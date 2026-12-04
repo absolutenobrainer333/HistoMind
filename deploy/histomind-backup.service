@@ -1,0 +1,8 @@
+[Unit]
+Description=Sao lưu database HistoMind
+
+[Service]
+Type=oneshot
+User=histomind
+Group=histomind
+ExecStart=/bin/sh /opt/histomind/app/deploy/backup.sh

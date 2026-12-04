@@ -1,0 +1,7 @@
+# Caddy làm cổng web cho HistoMind.
+# Chưa có tên miền: phục vụ HTTP qua IP (khối :80).
+# Có tên miền: thay ":80" bằng tên miền (vd. histomind.flycody.cloud), Caddy tự lấy chứng chỉ HTTPS.
+:80 {
+	encode gzip
+	reverse_proxy 127.0.0.1:4173
+}

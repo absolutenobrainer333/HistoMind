@@ -1,0 +1,29 @@
+[Unit]
+Description=HistoMind (Hono trên Node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=histomind
+Group=histomind
+WorkingDirectory=/opt/histomind/app
+EnvironmentFile=/etc/histomind/histomind.env
+ExecStart=/usr/bin/node scripts/serve.mjs
+Restart=always
+RestartSec=3
+
+# Giới hạn quyền: chỉ ghi được thư mục dữ liệu.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/histomind
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
