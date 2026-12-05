@@ -12,6 +12,9 @@ export const SESSION_COOKIE = 'hm_session';
 const SESSION_DAYS = 30;
 const PBKDF2_ITERATIONS = 100000; // giới hạn tối đa của Cloudflare Workers
 const IDENTITY_HEADERS = ['oai-authenticated-user-id', 'oai-authenticated-user-email'];
+// Vai trò chọn khi đăng ký (chỉ ở chế độ local). Header nội bộ: luôn xóa bản trình duyệt gửi lên.
+export const ROLE_HEADER = 'x-histomind-role';
+export const ROLES = ['student', 'teacher'];
 const encoder = new TextEncoder();
 
 const json = (c, data, status = 200) => {
@@ -68,14 +71,14 @@ async function createSession(c, user) {
 async function sessionUser(env, token) {
   if (!token || !env?.DB || token.length > 100) return null;
   const tokenHash = await sha256(token);
-  const row = await env.DB.prepare('SELECT u.id, u.email, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?')
+  const row = await env.DB.prepare('SELECT u.id, u.email, u.role, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?')
     .bind(tokenHash).first();
   if (!row) return null;
   if (row.expires_at <= new Date().toISOString()) {
     await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
     return null;
   }
-  return {id: row.id, email: row.email};
+  return {id: row.id, email: row.email, role: row.role};
 }
 
 // Middleware: xác định người dùng hiện tại, lưu vào c.var.user và chuẩn hóa header danh tính.
@@ -96,10 +99,11 @@ export async function identity(c, next) {
 export function requestWithIdentity(c) {
   const raw = c.req.raw, user = c.get('user');
   const headers = new Headers(raw.headers);
-  for (const name of IDENTITY_HEADERS) headers.delete(name);
+  for (const name of [...IDENTITY_HEADERS, ROLE_HEADER]) headers.delete(name);
   if (user) {
     headers.set(IDENTITY_HEADERS[0], user.id);
     if (user.email) headers.set(IDENTITY_HEADERS[1], user.email);
+    if (ROLES.includes(user.role)) headers.set(ROLE_HEADER, user.role);
   }
   const hasBody = !['GET', 'HEAD'].includes(raw.method);
   return new Request(raw.url, {method: raw.method, headers, ...(hasBody ? {body: raw.body, duplex: 'half'} : {})});
@@ -125,23 +129,36 @@ async function credentials(c) {
   } catch { return null; }
   const email = normalizeEmail(body?.email), password = body?.password;
   if (!email || typeof password !== 'string') return null;
-  return {email, password};
+  return {email, password, role: body.role, teacherCode: body.teacherCode};
 }
 
 const sessionInfo = (env, user) => ({
-  signedIn: true, email: user.email,
-  teacher: teacherAccess(new Request('http://x', {headers: {[IDENTITY_HEADERS[0]]: user.id, [IDENTITY_HEADERS[1]]: user.email}}), env)
+  signedIn: true, email: user.email, role: user.role,
+  teacher: teacherAccess(new Request('http://x', {headers: {[IDENTITY_HEADERS[0]]: user.id, [IDENTITY_HEADERS[1]]: user.email, [ROLE_HEADER]: user.role}}), env)
 });
+
+// So sánh mã giáo viên không lộ thời gian (băm cả hai rồi so từng byte).
+async function sameSecret(a, b) {
+  const [x, y] = await Promise.all([sha256(String(a)), sha256(String(b))]);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return diff === 0;
+}
 
 authRoutes.post('/register', async c => {
   const input = await credentials(c);
   if (!input) return json(c, {error: 'Email hoặc mật khẩu không hợp lệ.'}, 400);
   if (input.password.length < 8 || input.password.length > 128) return json(c, {error: 'Mật khẩu cần từ 8 đến 128 ký tự.'}, 400);
   if (!(await allowance(c.env.DB, 'auth:' + input.email, 'register', 10))) return json(c, {error: 'Thử quá nhiều lần. Hãy đợi một lúc.'}, 429);
-  const user = {id: crypto.randomUUID(), email: input.email};
+  const role = input.role === undefined ? 'student' : input.role;
+  if (!ROLES.includes(role)) return json(c, {error: 'Vai trò không hợp lệ.'}, 400);
+  // Nếu máy chủ đặt TEACHER_SIGNUP_CODE thì tài khoản giáo viên phải nhập đúng mã này.
+  if (role === 'teacher' && c.env.TEACHER_SIGNUP_CODE && !(typeof input.teacherCode === 'string' && await sameSecret(input.teacherCode.trim(), c.env.TEACHER_SIGNUP_CODE)))
+    return json(c, {error: 'Mã giáo viên không đúng. Hãy hỏi nhà trường để lấy mã.'}, 403);
+  const user = {id: crypto.randomUUID(), email: input.email, role};
   try {
-    await c.env.DB.prepare('INSERT INTO users (id, email, password_hash, created_at) VALUES (?, ?, ?, ?)')
-      .bind(user.id, user.email, await hashPassword(input.password), new Date().toISOString()).run();
+    await c.env.DB.prepare('INSERT INTO users (id, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(user.id, user.email, await hashPassword(input.password), role, new Date().toISOString()).run();
   } catch (e) {
     if (/UNIQUE/i.test(String(e?.message))) return json(c, {error: 'Email này đã có tài khoản. Hãy đăng nhập.'}, 409);
     throw e;
@@ -154,7 +171,7 @@ authRoutes.post('/login', async c => {
   const input = await credentials(c);
   if (!input) return json(c, {error: 'Email hoặc mật khẩu không đúng.'}, 401);
   if (!(await allowance(c.env.DB, 'auth:' + input.email, 'login', 20))) return json(c, {error: 'Thử quá nhiều lần. Hãy đợi một lúc.'}, 429);
-  const row = await c.env.DB.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').bind(input.email).first();
+  const row = await c.env.DB.prepare('SELECT id, email, password_hash, role FROM users WHERE email = ?').bind(input.email).first();
   const ok = await verifyPassword(input.password, row ? row.password_hash : await DUMMY_HASH);
   if (!row || !ok) return json(c, {error: 'Email hoặc mật khẩu không đúng.'}, 401);
   await createSession(c, row);

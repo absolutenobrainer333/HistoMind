@@ -18,13 +18,52 @@ function input(form, label, name, type, autocomplete, extra = {}) {
   return field;
 }
 
-function authForm(title, action, submitText, note) {
+// Sau khi đăng nhập: quay lại mục người dùng định mở (app.js lưu khi chuyển hướng về trang Tài khoản).
+const RETURN_KEY = 'histomind-return-view';
+function afterSignIn() {
+  let back = 'dialogue';
+  try { back = sessionStorage.getItem(RETURN_KEY) || back; sessionStorage.removeItem(RETURN_KEY); } catch { /* bỏ qua */ }
+  if (back === 'account') back = 'dialogue';
+  history.replaceState(null, '', '#' + back);
+  location.reload();
+}
+
+function roleChooser(form, codeRequired) {
+  const group = ce('fieldset', null, 'role-choice');
+  group.append(ce('legend', 'Bạn là'));
+  const options = [['student', 'Học sinh'], ['teacher', 'Giáo viên']];
+  for (const [value, label] of options) {
+    const wrap = ce('label');
+    const radio = ce('input');
+    Object.assign(radio, {type: 'radio', name: 'role', value, checked: value === 'student'});
+    wrap.append(radio, document.createTextNode(' ' + label));
+    group.append(wrap);
+  }
+  form.append(group);
+  if (!codeRequired) return;
+  const codeWrap = ce('label', null, 'class-field');
+  const code = ce('input');
+  Object.assign(code, {name: 'teacherCode', type: 'password', autocomplete: 'off', maxLength: 100});
+  codeWrap.append(ce('span', 'Mã giáo viên (nhà trường cung cấp)'), code);
+  codeWrap.hidden = true;
+  form.append(codeWrap);
+  group.addEventListener('change', () => {
+    const teacher = form.querySelector('input[name="role"]:checked')?.value === 'teacher';
+    codeWrap.hidden = !teacher;
+    code.required = teacher;
+  });
+}
+
+function authForm(title, action, submitText, note, session) {
   const form = ce('form', null, 'paper auth-form');
   form.append(ce('h3', title));
   input(form, 'Email', 'email', 'email', 'email', {maxLength: 254});
   input(form, 'Mật khẩu', 'password', 'password', action === 'register' ? 'new-password' : 'current-password',
     {minLength: action === 'register' ? 8 : 1, maxLength: 128});
-  if (action === 'register') form.append(ce('p', 'Mật khẩu tối thiểu 8 ký tự.', 'status'));
+  if (action === 'register') {
+    form.append(ce('p', 'Mật khẩu tối thiểu 8 ký tự.', 'status'));
+    roleChooser(form, session.teacherCodeRequired);
+  }
   const button = ce('button', submitText, 'primary');
   button.type = 'submit';
   form.append(button);
@@ -34,8 +73,13 @@ function authForm(title, action, submitText, note) {
     note.textContent = '';
     const v = new FormData(form);
     try {
-      await post('/api/auth/' + action, {email: v.get('email'), password: v.get('password')});
-      location.reload();
+      const body = {email: v.get('email'), password: v.get('password')};
+      if (action === 'register') {
+        body.role = v.get('role') || 'student';
+        if (body.role === 'teacher' && v.get('teacherCode')) body.teacherCode = v.get('teacherCode');
+      }
+      await post('/api/auth/' + action, body);
+      afterSignIn();
     } catch (e) {
       note.textContent = e.message;
       button.disabled = false;
@@ -82,8 +126,8 @@ async function init() {
     return;
   }
   const grid = ce('div', null, 'auth-grid');
-  grid.append(authForm('Đăng nhập', 'login', 'Đăng nhập', note), authForm('Tạo tài khoản mới', 'register', 'Tạo tài khoản', note));
-  content.replaceChildren(note, grid);
+  grid.append(authForm('Đăng nhập', 'login', 'Đăng nhập', note, session), authForm('Tạo tài khoản mới', 'register', 'Tạo tài khoản', note, session));
+  content.replaceChildren(ce('p', 'Hãy đăng nhập hoặc tạo tài khoản để bắt đầu học.', 'auth-required'), note, grid);
 }
 
 init();

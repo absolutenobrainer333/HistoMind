@@ -329,6 +329,10 @@ dialog .source-card+.source-card{margin-top:var(--s3)}
 
 .auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s5)}
 .auth-form .primary{width:100%}
+.role-choice{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;margin:var(--s3) 0;padding:0;border:0;font-size:14px}
+.role-choice legend{float:left;margin-right:var(--s2);font-weight:600}
+.role-choice label{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.auth-required{margin:0 0 var(--s4);padding:var(--s3) var(--s4);border-left:3px solid var(--accent, currentColor);background:var(--surface);font-weight:600}
 /* ===== Quiz ===== */
 .quiz-message{color:var(--muted);font-size:14px;margin:var(--s3) 0}
 .quiz-head{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:var(--s5);margin-bottom:var(--s4);display:grid;gap:var(--s2)}

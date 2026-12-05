@@ -1,6 +1,7 @@
 import {characters,getCharacter} from './characters.js';
 import {readAvailable,eligibleEvidence,temporalConflict,groundedAnswer} from './library.js';
 import {boundedJSON,allowance} from './production.js';
+import {findSimilarAnswer,storeAnswer} from './answer-cache.js';
 import {RP_CATEGORIES,RP_REASONS,rpPersona,rpRefusal,rpClassify,rpEvidenceReply,rpCheckReply} from './roleplay.js';
 export async function dialogueRoutes(request,env){
  const url=new URL(request.url);if(!['/api/chat','/api/dialogue/sample'].includes(url.pathname))return null;
@@ -24,6 +25,17 @@ export async function dialogueRoutes(request,env){
   if(!published)return reply({error:'Hồ sơ chưa có phiên bản được giáo viên duyệt (hoặc đã bị thu hồi). Chưa thể đối thoại.'},409);
   let context;try{context=eligibleEvidence(published.package,body.stageId);}catch{return reply({error:'Giai đoạn không hợp lệ.'},400);}
   const {stage,evidence}=context;
+  const question0=body.question.trim();
+  // Câu hỏi gần giống câu đã có lời AI (đã qua hậu kiểm): dùng lại, không gọi AI, giọng đọc cũng lấy từ bộ nhớ đệm.
+  const cacheScope={characterId:character.id,stageId:stage.id,revision:published.reviewed===false?'seed':String(published.revision),question:question0};
+  if(live&&!rpClassify(question0)&&!temporalConflict(question0,stage.cutoff)&&evidence.length){
+   let hit=null;try{hit=await findSimilarAnswer(env.DB,cacheScope);}catch(error){console.error('answer_cache_read',error?.message);}
+   const e=hit?.entry;
+   if(e&&Array.isArray(e.ids)&&e.ids.length&&e.ids.every(id=>evidence.some(p=>p.id===id))){
+    if(!await allowance(env.DB,user,'cached',300))return reply({error:'Đã đạt giới hạn câu hỏi trong giờ.'},429);
+    return reply({answer:{...groundedAnswer(e.ids,e.interpretation,e.followup,evidence,stage,published.revision,{speaker:character.name,...e.roleplay}),cached:true},mode:'gemini',cached:true,similarity:Math.round(hit.score*100)/100});
+   }
+  }
   if(!await allowance(env.DB,user,live?'chat':'sample',live?30:90))return reply({error:'Đã đạt giới hạn câu hỏi trong giờ.'},429);
   const persona=rpPersona(published.package.persona,character.id),question=body.question.trim();
   const respond=(ids,interpretation,followup,roleplay)=>reply({answer:groundedAnswer(ids,interpretation,followup,evidence,stage,published.revision,{speaker:character.name,...roleplay}),mode:live?'gemini':'sample'});
@@ -68,6 +80,8 @@ export async function dialogueRoutes(request,env){
   const problem=rpCheckReply(answer.reply,selected,stage)||(temporalConflict(String(answer.reply),stage.cutoff)?'Lời nhập vai có chi tiết vượt mốc thời gian.':null);
   // Hạ cấp an toàn: lời AI không qua hậu kiểm thì thay bằng lời nhập vai dẫn nguyên tóm lược đã duyệt.
   const nextQuestion=String(answer.followup||'').replace(/^Thử hỏi:\s*/i,'').trim();
-  return respond(ids,answer.interpretation,nextQuestion?'Thử hỏi: '+nextQuestion:hint,problem?{text:rpEvidenceReply(persona,question,selected),outcome:'answered',source:'ai_rejected',note:problem}:{text:answer.reply.trim(),outcome:'answered',source:'ai_checked'});
+  const followup=nextQuestion?'Thử hỏi: '+nextQuestion:hint;
+  if(!problem){try{await storeAnswer(env.DB,{...cacheScope,entry:{ids,interpretation:String(answer.interpretation),followup,roleplay:{text:answer.reply.trim(),outcome:'answered',source:'ai_checked'}}});}catch(error){console.error('answer_cache_write',error?.message);}}
+  return respond(ids,answer.interpretation,followup,problem?{text:rpEvidenceReply(persona,question,selected),outcome:'answered',source:'ai_rejected',note:problem}:{text:answer.reply.trim(),outcome:'answered',source:'ai_checked'});
  }catch(error){console.error('dialogue_error',error?.name,error?.message);return reply({error:'Không nhận được câu trả lời có dẫn chứng hợp lệ. Vui lòng thử lại.'},502);}
 }

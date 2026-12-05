@@ -40,7 +40,9 @@ function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catc
 
 // Điều hướng
 const views=['dialogue','context','verify','worksheet','teacher','classroom','account'];
-function view(name,focus=true){if(!views.includes(name))name='dialogue';$$('.view').forEach(e=>e.hidden=e.id!==name);$$('.nav[data-view]').forEach(b=>{const on=b.dataset.view===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});history.replaceState(null,'','#'+name);if(focus){$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}}
+// Chưa đăng nhập (chế độ đăng nhập riêng): mọi mục đều chuyển về trang Tài khoản, nhớ mục định mở để quay lại sau khi đăng nhập.
+let signInRequired=false;
+function view(name,focus=true){if(!views.includes(name))name='dialogue';if(signInRequired&&name!=='account'){try{sessionStorage.setItem('histomind-return-view',name);}catch{/* bỏ qua */}name='account';}$$('.view').forEach(e=>e.hidden=e.id!==name);$$('.nav[data-view]').forEach(b=>{const on=b.dataset.view===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});history.replaceState(null,'','#'+name);if(focus){$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}}
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
 
 // Tư liệu và hộp thoại
@@ -69,7 +71,7 @@ function layer(cls,label){const s=element('section',null,'layer '+cls);s.append(
 function renderAnswer(answer){
  const m=element('article',null,'message reply');m.setAttribute('aria-label','Câu trả lời của '+(answer.speaker||character.name));
  const listen=speechButton(answer,character.id);
- if(answer.speaker){const rp=layer('layer-roleplay','Lời nhập vai');const who=element('div',null,'speaker');who.append(image(portrait,'',28),element('strong',answer.speaker));rp.prepend(who);if(outcomeLabels[answer.outcome])rp.append(element('span',outcomeLabels[answer.outcome],'outcome-tag'));rp.append(element('p',answer.simulation,'roleplay-text'),element('small','Do AI dựng lại từ tư liệu, không phải lời nói thật của '+answer.speaker+'.'));if(fallbackNotes[answer.roleplaySource])rp.append(element('small',fallbackNotes[answer.roleplaySource]));m.append(rp);}
+ if(answer.speaker){const rp=layer('layer-roleplay','Lời nhập vai');const who=element('div',null,'speaker');who.append(image(portrait,'',28),element('strong',answer.speaker));rp.prepend(who);if(outcomeLabels[answer.outcome])rp.append(element('span',outcomeLabels[answer.outcome],'outcome-tag'));rp.append(element('p',answer.simulation,'roleplay-text'),element('small','Do AI dựng lại từ tư liệu, không phải lời nói thật của '+answer.speaker+'.'));if(fallbackNotes[answer.roleplaySource])rp.append(element('small',fallbackNotes[answer.roleplaySource]));if(answer.cached)rp.append(element('small','Câu hỏi này gần giống một câu đã được trả lời nên nhân vật dùng lại lời đáp đó.'));m.append(rp);}
  const facts=layer('layer-sources','Tư liệu đã duyệt');facts.append(element('p',answer.fact));
  if(answer.sourceIds.length){const links=element('div',null,'answer-sources');answer.sourceIds.forEach(id=>{const b=element('button','Mở nguồn '+id,'source-button');b.type='button';b.onclick=()=>openSources([id]);links.append(b);});facts.append(links);}
  if(answer.evidence)appendEvidence(facts,answer);
@@ -104,7 +106,7 @@ $('#quiz-form').onsubmit=event=>{event.preventDefault();let score=0;quiz.forEach
 
 // Trạng thái AI và quyền giáo viên
 fetch('/api/status').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.enabled){const option=$('#chat-mode option[value="gemini"]');option.disabled=false;option.textContent='Đối thoại có AI hỗ trợ';}}).catch(()=>{});
-fetch('/api/session').then(r=>r.ok?r.json():null).then(s=>{if(s?.teacher)$('.teacher-link').hidden=false;if(s?.tts)enableServerVoice(true);}).catch(()=>{});
+fetch('/api/session').then(r=>r.ok?r.json():null).then(s=>{if(s?.teacher)$('.teacher-link').hidden=false;if(s?.tts)enableServerVoice(true);if(s&&!s.signedIn&&s.authMode==='local'&&s.storage){signInRequired=true;view(location.hash.slice(1)||'dialogue',false);}}).catch(()=>{});
 window.addEventListener('hashchange',()=>view(location.hash.slice(1)));view(location.hash.slice(1)||'dialogue',false);
 
 // Lược đồ lịch sử
