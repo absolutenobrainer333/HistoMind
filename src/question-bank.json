@@ -1,0 +1,3002 @@
+{
+ "title": "Ngân hàng 175 câu hỏi 5 nhân vật Lịch sử THCS",
+ "version": "ccffaebb5e72",
+ "note": "Đề ôn tập tham khảo, chưa phải đề kiểm tra chính thức.",
+ "sets": [
+  {
+   "characterId": "hai-ba-trung",
+   "title": "Hai Bà Trưng",
+   "grade": 6,
+   "focus": "Khởi nghĩa thời Bắc thuộc: nguyên nhân, diễn biến, kết quả, ý nghĩa.",
+   "mc": [
+    {
+     "number": 1,
+     "question": "Năm nào Hai Bà Trưng phát động khởi nghĩa chống ách đô hộ phương Bắc?",
+     "options": [
+      "40",
+      "43",
+      "542",
+      "248"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 2,
+     "question": "Hai Bà Trưng là tên gọi chung của hai nhân vật nào?",
+     "options": [
+      "Trưng Nhị và Lê Chân",
+      "Lê Chân và Triệu Thị Trinh",
+      "Trưng Trắc và Trưng Nhị",
+      "Trưng Trắc và Triệu Thị Trinh"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 3,
+     "question": "Cuộc khởi nghĩa năm 40 chống lại chính quyền đô hộ của triều đại nào?",
+     "options": [
+      "Nhà Lương",
+      "Nhà Đường",
+      "Đông Ngô",
+      "Đông Hán"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 4,
+     "question": "Địa danh gắn với lễ phát động cuộc khởi nghĩa Hai Bà Trưng là nơi nào?",
+     "options": [
+      "Luy Lâu",
+      "Cấm Khê",
+      "Lãng Bạc",
+      "Hát Môn"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 5,
+     "question": "Sau thắng lợi năm 40, Trưng Trắc xưng vương và đóng đô ở đâu?",
+     "options": [
+      "Luy Lâu",
+      "Cổ Loa",
+      "Hoa Lư",
+      "Mê Linh"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 6,
+     "question": "Viên thái thú nhà Hán ở Giao Chỉ bị nghĩa quân đánh đuổi năm 40 là ai?",
+     "options": [
+      "Mã Viện",
+      "Cao Chính Bình",
+      "Tô Định",
+      "Tiêu Tư"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 7,
+     "question": "Tướng nhà Hán được cử sang đàn áp chính quyền Hai Bà Trưng năm 42 là ai?",
+     "options": [
+      "Trần Bá Tiên",
+      "Mã Viện",
+      "Lục Dận",
+      "Tô Định"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 8,
+     "question": "Cuộc kháng chiến chống quân Hán của Hai Bà Trưng kết thúc vào năm nào?",
+     "options": [
+      "40",
+      "42",
+      "43",
+      "44"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 9,
+     "question": "Nguyên nhân sâu xa dẫn tới cuộc khởi nghĩa Hai Bà Trưng là gì?",
+     "options": [
+      "Mâu thuẫn về quyền kế vị giữa các thủ lĩnh bản địa.",
+      "Mâu thuẫn giữa nhân dân bản địa và chính quyền đô hộ hà khắc.",
+      "Tranh chấp đất đai giữa các vùng tự chủ của người Việt.",
+      "Xung đột về buôn bán giữa các trung tâm của Giao Chỉ."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 10,
+     "question": "Mục tiêu chính trị chủ yếu của cuộc khởi nghĩa năm 40 là gì?",
+     "options": [
+      "Mở rộng phạm vi buôn bán với phương Bắc.",
+      "Thoát khỏi sự đô hộ, giành quyền tự chủ.",
+      "Thay đổi người cai trị Giao Chỉ nhưng vẫn thuộc nhà Hán.",
+      "Khôi phục quyền lợi riêng của một dòng họ."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 11,
+     "question": "Việc nghĩa quân chiếm được Luy Lâu có ý nghĩa trực tiếp nào?",
+     "options": [
+      "Làm tan rã một trung tâm cai trị quan trọng của nhà Hán.",
+      "Kết thúc cuộc phản công do Mã Viện chỉ huy.",
+      "Thiết lập nơi đóng đô lâu dài của Trưng Vương.",
+      "Mở đầu thời kì cai trị của nhà Hán ở Giao Chỉ."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 12,
+     "question": "Sự kiện nào cho thấy thắng lợi năm 40 dẫn đến việc xây dựng chính quyền tự chủ?",
+     "options": [
+      "Trưng Trắc xưng vương và đặt đô ở Mê Linh.",
+      "Tô Định được cử làm thái thú Giao Chỉ.",
+      "Quân Hán tiến vào Lãng Bạc.",
+      "Mã Viện được giao chỉ huy quân Hán."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 13,
+     "question": "Việc cuộc khởi nghĩa nhanh chóng lan rộng phản ánh điều gì?",
+     "options": [
+      "Nhân dân chỉ hưởng ứng vì quyền lợi của gia đình Hai Bà.",
+      "Nguyện vọng thoát khỏi ách đô hộ được nhiều tầng lớp hưởng ứng.",
+      "Các địa phương đều có quân đội thường trực mạnh hơn nhà Hán.",
+      "Chính quyền đô hộ đã tự nguyện chuyển giao quyền lực."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 14,
+     "question": "Vì sao không thể coi thắng lợi năm 40 đã kết thúc hoàn toàn thời Bắc thuộc?",
+     "options": [
+      "Nghĩa quân không giành được trung tâm cai trị nào.",
+      "Nhà Hán đã chấm dứt cai trị trước khi khởi nghĩa nổ ra.",
+      "Nhà Hán tái xâm lược và khôi phục ách đô hộ sau năm 43.",
+      "Trưng Trắc chưa từng xưng vương sau khởi nghĩa."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 15,
+     "question": "Ý nghĩa lâu dài nổi bật của cuộc khởi nghĩa Hai Bà Trưng là gì?",
+     "options": [
+      "Cổ vũ các thế hệ tiếp tục đấu tranh giành độc lập.",
+      "Xác lập chế độ quân chủ độc lập kéo dài liên tục đến thế kỉ X.",
+      "Thống nhất hoàn toàn các vùng đất Việt Nam ngày nay.",
+      "Xóa bỏ vĩnh viễn nguy cơ xâm lược từ phương Bắc."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 16,
+     "question": "Điểm nổi bật về vai trò phụ nữ được thể hiện qua cuộc khởi nghĩa là gì?",
+     "options": [
+      "Phụ nữ chỉ giữ vai trò trong hoạt động kinh tế địa phương.",
+      "Phụ nữ chỉ tham gia xây dựng chính quyền sau khi thắng lợi.",
+      "Phụ nữ có khả năng lãnh đạo và tập hợp lực lượng cứu nước.",
+      "Phụ nữ chỉ đảm nhiệm công việc hỗ trợ nghĩa quân."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 17,
+     "question": "Trình tự nào đúng với ba mốc của cuộc đấu tranh?",
+     "options": [
+      "Quân Hán tiến sang năm 42 – khởi nghĩa năm 40 – thất bại năm 43.",
+      "Khởi nghĩa năm 40 – quân Hán tiến sang năm 42 – thất bại năm 43.",
+      "Thất bại năm 43 – khởi nghĩa năm 40 – quân Hán tiến sang năm 42.",
+      "Khởi nghĩa năm 40 – thất bại năm 43 – quân Hán tiến sang năm 42."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 18,
+     "question": "Điểm chung giữa khởi nghĩa Hai Bà Trưng và khởi nghĩa Bà Triệu là gì?",
+     "options": [
+      "Đều chống lại nhà Đông Hán.",
+      "Đều lập chính quyền tự chủ ở Mê Linh.",
+      "Đều diễn ra trong thế kỉ I.",
+      "Đều do phụ nữ lãnh đạo chống chính quyền đô hộ phương Bắc."
+     ],
+     "answer": 3,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 19,
+     "question": "Một bạn viết: “Năm 40, Hai Bà Trưng giành được quyền tự chủ; vì vậy từ đó nước ta không còn bị đô hộ.” Cần sửa phần nào?",
+     "options": [
+      "Tên người lãnh đạo, vì người lãnh đạo là Bà Triệu.",
+      "Mốc năm 40, vì khởi nghĩa diễn ra năm 43.",
+      "Nhận định về việc giành quyền tự chủ, vì nghĩa quân chưa từng thắng lợi.",
+      "Kết luận về việc không còn bị đô hộ, vì nhà Hán tái lập ách cai trị."
+     ],
+     "answer": 3,
+     "level": "van-dung",
+     "extended": false
+    },
+    {
+     "number": 20,
+     "question": "Khi tham quan đền Hát Môn, tư liệu nào phù hợp nhất để giới thiệu giá trị tưởng niệm Hai Bà Trưng?",
+     "options": [
+      "Bài giới thiệu di tích của cơ quan quản lí di sản và ảnh hiện trạng có chú thích.",
+      "Ảnh ngẫu nhiên của một đền khác không có chú thích.",
+      "Bình luận mạng xã hội chưa được kiểm chứng.",
+      "Một truyện hư cấu hiện đại không ghi nguồn."
+     ],
+     "answer": 0,
+     "level": "van-dung",
+     "extended": true
+    }
+   ],
+   "tf": [
+    {
+     "number": 21,
+     "context": "Năm 40, Trưng Trắc cùng Trưng Nhị phát động khởi nghĩa. Phong trào được nhân dân nhiều nơi hưởng ứng, chính quyền đô hộ bị đánh đổ; Trưng Trắc xưng vương, đặt đô tại Mê Linh.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Trưng Nhị là người xưng vương sau thắng lợi.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Hai Bà Trưng lãnh đạo cuộc khởi nghĩa năm 40.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Sự hưởng ứng rộng rãi góp phần làm nên thắng lợi.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Việc đặt đô tại Mê Linh thể hiện nỗ lực xây dựng chính quyền tự chủ.",
+       "answer": true,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Trưng Trắc xưng vương.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "H1",
+       "title": "Bảo tàng Lịch sử quốc gia – Cuộc khởi nghĩa Hai Bà Trưng (năm 40–43 sau Công nguyên)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/13485/cuoc-khoi-nghia-hai-ba-trung-nam-40-43-sau-cong-nguyen.html"
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "context": "Năm 42, nhà Hán cử Mã Viện đem quân sang. Hai Bà Trưng tiếp tục lãnh đạo cuộc kháng chiến; đến năm 43, chính quyền tự chủ không giữ được.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Cuộc kháng chiến diễn ra trước cuộc khởi nghĩa năm 40.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Thắng lợi năm 40 chưa bảo đảm nền tự chủ lâu dài.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Cuộc kháng chiến kết thúc năm 42.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Mã Viện chỉ huy lực lượng nhà Hán.",
+       "answer": true,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Kháng chiến diễn ra sau thắng lợi năm 40 và kết thúc năm 43.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "H1",
+       "title": "Bảo tàng Lịch sử quốc gia – Cuộc khởi nghĩa Hai Bà Trưng (năm 40–43 sau Công nguyên)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/13485/cuoc-khoi-nghia-hai-ba-trung-nam-40-43-sau-cong-nguyen.html"
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "context": "Chính quyền Đông Hán tăng cường cai trị Giao Chỉ, khiến nhân dân bất bình. Hai Bà Trưng đứng lên tập hợp lực lượng chống đô hộ.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Chỉ giải thích khởi nghĩa bằng chuyện riêng của gia đình Trưng Trắc là chưa đầy đủ.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "b",
+       "text": "Nhà Đông Hán là đối tượng đấu tranh.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Mâu thuẫn dân tộc là nguyên nhân sâu xa của khởi nghĩa.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Mục đích của khởi nghĩa là duy trì bộ máy đô hộ.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Mục tiêu là giành quyền tự chủ, nguyên nhân có tính xã hội rộng lớn.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "H1",
+       "title": "Bảo tàng Lịch sử quốc gia – Cuộc khởi nghĩa Hai Bà Trưng (năm 40–43 sau Công nguyên)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/13485/cuoc-khoi-nghia-hai-ba-trung-nam-40-43-sau-cong-nguyen.html"
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "context": "Cuộc đấu tranh do Hai Bà Trưng lãnh đạo giành quyền tự chủ trong một thời gian, sau đó bị nhà Hán đàn áp. Tấm gương của Hai Bà tiếp tục được ghi nhớ qua nhiều thế hệ.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Sự kiện gắn với thế kỉ I.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Cuộc khởi nghĩa thể hiện ý chí độc lập của người Việt.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Có thể chọn Hai Bà Trưng làm chủ đề giới thiệu vai trò phụ nữ trong lịch sử giữ nước.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "d",
+       "text": "Thất bại năm 43 làm mất đi mọi ý nghĩa lịch sử của cuộc khởi nghĩa.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Thất bại về quân sự không xóa bỏ ý nghĩa lịch sử.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "H1",
+       "title": "Bảo tàng Lịch sử quốc gia – Cuộc khởi nghĩa Hai Bà Trưng (năm 40–43 sau Công nguyên)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/13485/cuoc-khoi-nghia-hai-ba-trung-nam-40-43-sau-cong-nguyen.html"
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "context": "Đền Hát Môn là một địa điểm tưởng niệm Hai Bà Trưng; tại đây còn lưu giữ nhiều di vật có niên đại thuộc các thời kì sau cuộc khởi nghĩa.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Đền Hát Môn gắn với việc tưởng niệm Hai Bà Trưng.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Khi giới thiệu một hiện vật, cần kiểm tra niên đại và nguồn gốc của nó.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "c",
+       "text": "Di tích chỉ có giá trị khảo cổ, không phản ánh truyền thống tưởng niệm.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Mọi hiện vật ở đền đều là hiện vật có từ năm 40.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Di vật có nhiều niên đại; đền phản ánh truyền thống tưởng niệm.",
+     "extended": true,
+     "sources": [
+      {
+       "id": "H2",
+       "title": "Cục Di sản văn hóa – Di tích lịch sử Đền Hát Môn",
+       "url": "https://dsvh.gov.vn/di-tich-lich-su-den-hat-mon-2971"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "number": 26,
+     "question": "Người chị trong Hai Bà Trưng có tên là gì?",
+     "answer": "Trưng Trắc",
+     "accepted": [
+      "Trưng Trắc"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 27,
+     "question": "Người em gái của Trưng Trắc tên là gì?",
+     "answer": "Trưng Nhị",
+     "accepted": [
+      "Trưng Nhị"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 28,
+     "question": "Cuộc khởi nghĩa Hai Bà Trưng thuộc thế kỉ nào?",
+     "answer": "Thế kỉ I",
+     "accepted": [
+      "Thế kỉ I",
+      "1"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 29,
+     "question": "Địa danh đặt đô của Trưng Vương là gì?",
+     "answer": "Mê Linh",
+     "accepted": [
+      "Mê Linh"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 30,
+     "question": "Tên thái thú bị đánh đuổi trong cuộc khởi nghĩa năm 40 là gì?",
+     "answer": "Tô Định",
+     "accepted": [
+      "Tô Định"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 31,
+     "question": "Trung tâm cai trị của nhà Hán ở Giao Chỉ bị nghĩa quân tiến đánh là địa danh nào?",
+     "answer": "Luy Lâu",
+     "accepted": [
+      "Luy Lâu"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 32,
+     "question": "Điền mốc còn thiếu vào trục thời gian: 40 – khởi nghĩa thắng lợi; … – Mã Viện đem quân sang; 43 – kháng chiến thất bại.",
+     "answer": "42",
+     "accepted": [
+      "42"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 33,
+     "question": "Từ năm 40 đến năm 43 chênh nhau bao nhiêu năm?",
+     "answer": "3 năm",
+     "accepted": [
+      "3 năm"
+     ],
+     "note": "chênh lệch mốc năm, không tính số năm tròn cầm quyền",
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 34,
+     "question": "Điền từ còn thiếu: Cuộc khởi nghĩa năm 40 thể hiện khát vọng giành lại quyền … của người Việt, trái với tình trạng bị đô hộ.",
+     "answer": "tự chủ",
+     "accepted": [
+      "tự chủ",
+      "độc lập"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 35,
+     "question": "Di tích được Cục Di sản văn hóa giới thiệu với tên Đền Hát Môn thờ hai nữ anh hùng nào?",
+     "answer": "Hai Bà Trưng",
+     "accepted": [
+      "Hai Bà Trưng",
+      "Trưng Trắc và Trưng Nhị"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "H1",
+     "title": "Bảo tàng Lịch sử quốc gia – Cuộc khởi nghĩa Hai Bà Trưng (năm 40–43 sau Công nguyên)",
+     "url": "https://baotanglichsu.vn/vi/Articles/3098/13485/cuoc-khoi-nghia-hai-ba-trung-nam-40-43-sau-cong-nguyen.html"
+    },
+    {
+     "id": "H2",
+     "title": "Cục Di sản văn hóa – Di tích lịch sử Đền Hát Môn",
+     "url": "https://dsvh.gov.vn/di-tich-lich-su-den-hat-mon-2971"
+    }
+   ]
+  },
+  {
+   "characterId": "ly-cong-uan",
+   "title": "Lý Công Uẩn",
+   "grade": 7,
+   "focus": "Sự thành lập nhà Lý; đánh giá việc dời đô từ Hoa Lư ra Đại La.",
+   "mc": [
+    {
+     "number": 1,
+     "question": "Vị vua mở đầu triều Lý là ai?",
+     "options": [
+      "Lý Thánh Tông",
+      "Lý Thái Tông",
+      "Lý Nhân Tông",
+      "Lý Công Uẩn"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 2,
+     "question": "Lý Công Uẩn lên ngôi vào năm nào?",
+     "options": [
+      "1010",
+      "1005",
+      "1009",
+      "1028"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 3,
+     "question": "Triều đại nào kết thúc ngay trước khi nhà Lý được thành lập?",
+     "options": [
+      "Nhà Ngô",
+      "Tiền Lê",
+      "Nhà Trần",
+      "Nhà Đinh"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 4,
+     "question": "Lý Công Uẩn được biết đến với miếu hiệu nào?",
+     "options": [
+      "Lý Thái Tổ",
+      "Lý Thái Tông",
+      "Lý Thánh Tông",
+      "Lý Anh Tông"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 5,
+     "question": "Năm 1010, kinh đô được chuyển từ đâu đến đâu?",
+     "options": [
+      "Từ Cổ Loa đến Hoa Lư.",
+      "Từ Hoa Lư đến Phú Xuân.",
+      "Từ Hoa Lư đến Đại La.",
+      "Từ Đại La đến Hoa Lư."
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 6,
+     "question": "Tên gọi mới của Đại La sau cuộc dời đô năm 1010 là gì?",
+     "options": [
+      "Tây Đô",
+      "Đông Kinh",
+      "Đông Đô",
+      "Thăng Long"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 7,
+     "question": "Văn bản nào trình bày lí do dời đô của Lý Công Uẩn?",
+     "options": [
+      "Chiếu dời đô",
+      "Hịch tướng sĩ",
+      "Bình Ngô đại cáo",
+      "Chiếu khuyến nông"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 8,
+     "question": "Lý Công Uẩn lấy niên hiệu gì khi lên ngôi?",
+     "options": [
+      "Thiên Phúc",
+      "Thiên Thành",
+      "Long Thụy Thái Bình",
+      "Thuận Thiên"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 9,
+     "question": "Theo nội dung Chiếu dời đô, lợi thế về địa hình của Đại La là gì?",
+     "options": [
+      "Chủ yếu là vùng ven biển, xa các tuyến sông.",
+      "Rộng, tương đối bằng phẳng, có vị thế thuận lợi.",
+      "Ở vùng đất chật hẹp, có nhiều vách đá bao quanh.",
+      "Nằm trên núi cao, tách biệt các khu dân cư."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 10,
+     "question": "Vì sao việc chọn Đại La thể hiện tầm nhìn phát triển lâu dài?",
+     "options": [
+      "Địa hình khép kín giúp kinh đô hạn chế tiếp xúc với các địa phương.",
+      "Kinh đô mới chủ yếu đáp ứng nhu cầu phòng thủ của một dòng họ.",
+      "Vị trí và điều kiện tự nhiên thuận lợi cho giao lưu, quản lí và phát triển.",
+      "Vị trí xa đồng bằng giúp tránh sự phát triển của dân cư."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 11,
+     "question": "So với Hoa Lư, ưu thế phát triển đô thị của Đại La nổi bật ở phương diện nào?",
+     "options": [
+      "Địa thế hiểm trở thuận lợi cho việc ẩn náu.",
+      "Không gian đồng bằng và khả năng kết nối các vùng.",
+      "Hệ thống núi đá bao kín khu vực kinh đô.",
+      "Khả năng tách biệt với các tuyến giao thông."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 12,
+     "question": "Việc dời đô năm 1010 phản ánh sự chuyển biến nào của đất nước?",
+     "options": [
+      "Từ xây dựng quốc gia độc lập sang lệ thuộc phương Bắc.",
+      "Từ củng cố độc lập sang chú trọng xây dựng quốc gia lâu dài.",
+      "Từ thống nhất đất nước sang chia cắt thành các vùng cát cứ.",
+      "Từ phát triển đồng bằng sang thu hẹp không gian cư trú."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 13,
+     "question": "Chiếu dời đô thể hiện mối quan tâm nào của nhà vua đối với cư dân?",
+     "options": [
+      "Điều kiện sinh sống và sự thịnh vượng lâu dài.",
+      "Sự ưu tiên tuyệt đối nơi ở của tầng lớp quý tộc.",
+      "Việc thu hẹp nơi cư trú để bảo vệ cung đình.",
+      "Việc đưa dân cư tránh xa những khu vực giao lưu."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 14,
+     "question": "Đóng góp quan trọng của Lý Công Uẩn đối với lịch sử dân tộc là gì?",
+     "options": [
+      "Đặt quốc hiệu Đại Việt vào năm 1054.",
+      "Lãnh đạo kháng chiến chống Tống trên sông Như Nguyệt.",
+      "Xây dựng Quốc Tử Giám vào năm 1076.",
+      "Mở đầu triều Lý và đặt nền móng phát triển kinh đô Thăng Long."
+     ],
+     "answer": 3,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 15,
+     "question": "Nhận định nào đúng về mối quan hệ giữa sự thành lập nhà Lý và cuộc dời đô?",
+     "options": [
+      "Nhà Lý chỉ được thành lập sau khi chuyển đô đến Đại La.",
+      "Dời đô là nguyên nhân trực tiếp làm nhà Tiền Lê thành lập.",
+      "Dời đô là một quyết định xây dựng đất nước sau khi nhà Lý thành lập.",
+      "Hai sự kiện xảy ra cùng năm và không liên hệ với nhau."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 16,
+     "question": "Điều gì cho thấy ý nghĩa lâu dài của quyết định dời đô?",
+     "options": [
+      "Thăng Long trở thành trung tâm chính trị, kinh tế, văn hóa quan trọng.",
+      "Đại La không còn giữ vai trò đô thị sau thời Lý.",
+      "Các trung tâm dân cư ở đồng bằng không còn phát triển.",
+      "Hoa Lư trở thành kinh đô thường xuyên của mọi triều đại sau đó."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 17,
+     "question": "Khi tìm hiểu sự kiện dời đô, Chiếu dời đô có giá trị nổi bật nào?",
+     "options": [
+      "Ghi lại diễn biến các cuộc kháng chiến chống Tống thời Lý.",
+      "Thống kê đầy đủ dân số kinh đô mới qua các triều đại.",
+      "Cung cấp bản đồ chi tiết từng đường phố Thăng Long năm 1010.",
+      "Cho biết lí do và mục đích của quyết định dời đô."
+     ],
+     "answer": 3,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 18,
+     "question": "Một nhóm dựng trục thời gian gồm 1009, 1010, 1054. Cần đặt sự kiện dời đô ở mốc nào?",
+     "options": [
+      "1009",
+      "1010",
+      "1054",
+      "1028"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 19,
+     "question": "Một bạn nói Lý Công Uẩn lập Quốc Tử Giám. Cách điều chỉnh đúng là gì?",
+     "options": [
+      "Tách công lao dời đô của Lý Công Uẩn khỏi sự kiện lập Quốc Tử Giám thời Lý Nhân Tông.",
+      "Giữ nguyên vì mọi thành tựu thời Lý đều do vua đầu tiên thực hiện.",
+      "Đổi tên người dời đô thành Lý Nhân Tông.",
+      "Đổi năm lập Quốc Tử Giám thành năm 1009."
+     ],
+     "answer": 0,
+     "level": "van-dung",
+     "extended": false
+    },
+    {
+     "number": 20,
+     "question": "Khi giới thiệu mộc bản khắc Chiếu dời đô, cần lưu ý điều gì?",
+     "options": [
+      "Coi mọi bản khắc đều được tạo ra vào đúng năm 1010.",
+      "Chỉ cần ghi tên hiện vật mà không cần nguồn.",
+      "Phân biệt năm ban chiếu với niên đại của bản khắc còn lưu giữ.",
+      "Coi bản khắc là bản đồ nguyên gốc của Đại La."
+     ],
+     "answer": 2,
+     "level": "van-dung",
+     "extended": true
+    }
+   ],
+   "tf": [
+    {
+     "number": 21,
+     "context": "Lý Công Uẩn lên ngôi năm 1009, mở đầu triều Lý. Năm 1010, ông chuyển kinh đô từ Hoa Lư đến Đại La, đổi tên thành Thăng Long.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Cuộc dời đô diễn ra năm 1009.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Nhà Lý được thành lập năm 1009.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Thăng Long là tên mới của Đại La sau khi dời đô.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Việc thành lập triều Lý diễn ra trước cuộc dời đô.",
+       "answer": true,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Dời đô năm 1010, sau khi lên ngôi.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "L1",
+       "title": "Cổng thông tin Chính phủ – Dâng hương tưởng niệm 996 năm Ngày mất Đức vua Lý Thái Tổ",
+       "url": "https://thanglong.chinhphu.vn/dang-huong-tuong-niem-996-nam-ngay-mat-duc-vua-ly-thai-to-103240411143632622.htm"
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "context": "Trong Chiếu dời đô, nhà vua nêu các lợi thế của Đại La: địa thế thuận lợi, mặt đất rộng và bằng, thích hợp với đời sống cư dân và sự phát triển đất nước.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Đại La được chọn chỉ vì địa thế núi đá hiểm trở.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Chiếu dời đô gắn với Lý Công Uẩn.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Nhà vua chú trọng cả điều kiện sinh sống của cư dân.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Văn bản đặt việc dời đô trong phạm vi lợi ích riêng của nhà vua.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Đại La được lựa chọn nhờ nhiều lợi thế; mục đích hướng đến sự phát triển đất nước.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "L2",
+       "title": "Bảo tàng Lịch sử quốc gia – Lần đầu tìm thấy mộc bản khắc Chiếu dời đô",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/6913/lan-djau-tim-thay-moc-ban-khac-chieu-doi-djo.html"
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "context": "Thăng Long từ kinh đô thời Lý dần trở thành một trung tâm lớn của đất nước. Việc dời đô là một dấu mốc trong quá trình xây dựng quốc gia độc lập.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Kinh đô cũ của Lý Công Uẩn là Phú Xuân.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Ý nghĩa của việc dời đô không chỉ giới hạn trong việc đổi tên địa danh.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Việc dời đô góp phần tạo điều kiện phát triển kinh tế và văn hóa.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Khi trình bày vai trò của Lý Công Uẩn, có thể liên hệ sự phát triển của Hà Nội ngày nay.",
+       "answer": true,
+       "level": "van-dung"
+      }
+     ],
+     "explanation": "Kinh đô cũ là Hoa Lư.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "L1",
+       "title": "Cổng thông tin Chính phủ – Dâng hương tưởng niệm 996 năm Ngày mất Đức vua Lý Thái Tổ",
+       "url": "https://thanglong.chinhphu.vn/dang-huong-tuong-niem-996-nam-ngay-mat-duc-vua-ly-thai-to-103240411143632622.htm"
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "context": "Hai mốc 1009 và 1010 gắn với hai quyết định khác nhau: thành lập vương triều và chọn kinh đô mới.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Cuộc dời đô xảy ra trước khi Lý Công Uẩn lên ngôi.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Không nên gộp cả hai sự kiện dưới mốc 1010 trong sơ đồ lịch sử.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "c",
+       "text": "Hai sự kiện đều gắn với quá trình xây dựng quốc gia tự chủ.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Hai sự kiện thuộc đầu thế kỉ XI.",
+       "answer": true,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Lên ngôi năm 1009, dời đô năm 1010.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "L1",
+       "title": "Cổng thông tin Chính phủ – Dâng hương tưởng niệm 996 năm Ngày mất Đức vua Lý Thái Tổ",
+       "url": "https://thanglong.chinhphu.vn/dang-huong-tuong-niem-996-nam-ngay-mat-duc-vua-ly-thai-to-103240411143632622.htm"
+      },
+      {
+       "id": "L2",
+       "title": "Bảo tàng Lịch sử quốc gia – Lần đầu tìm thấy mộc bản khắc Chiếu dời đô",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/6913/lan-djau-tim-thay-moc-ban-khac-chieu-doi-djo.html"
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "context": "Bảo tàng Lịch sử quốc gia giới thiệu một mộc bản khắc nội dung Chiếu dời đô, có khả năng được khắc vào thời Lê; bản chiếu được ban hành từ thời Lý.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Mộc bản có giá trị lưu truyền văn bản lịch sử.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Khi chú thích ảnh hiện vật, cần phân biệt niên đại bản chiếu và bản khắc.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "c",
+       "text": "Chiếu dời đô gắn với sự kiện năm 1010.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Niên đại của mộc bản nhất thiết trùng năm ban chiếu.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Bản khắc có thể thuộc thời sau; không khẳng định niên đại chưa chắc chắn.",
+     "extended": true,
+     "sources": [
+      {
+       "id": "L2",
+       "title": "Bảo tàng Lịch sử quốc gia – Lần đầu tìm thấy mộc bản khắc Chiếu dời đô",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/6913/lan-djau-tim-thay-moc-ban-khac-chieu-doi-djo.html"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "number": 26,
+     "question": "Tên miếu hiệu của Lý Công Uẩn là gì?",
+     "answer": "Lý Thái Tổ",
+     "accepted": [
+      "Lý Thái Tổ"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 27,
+     "question": "Nhà Lý được thành lập vào năm nào?",
+     "answer": "1009",
+     "accepted": [
+      "1009"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 28,
+     "question": "Kinh đô cũ trước khi dời đô năm 1010 tên gì?",
+     "answer": "Hoa Lư",
+     "accepted": [
+      "Hoa Lư"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 29,
+     "question": "Đại La được đổi tên thành gì năm 1010?",
+     "answer": "Thăng Long",
+     "accepted": [
+      "Thăng Long"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 30,
+     "question": "Sự kiện dời đô năm 1010 thuộc thế kỉ nào?",
+     "answer": "XI",
+     "accepted": [
+      "XI",
+      "11"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 31,
+     "question": "Văn bản nêu lí do chuyển đô ra Đại La có tên gì?",
+     "answer": "Chiếu dời đô",
+     "accepted": [
+      "Chiếu dời đô",
+      "Thiên đô chiếu"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 32,
+     "question": "Hai mốc 1009 và 1010 cách nhau bao nhiêu năm?",
+     "answer": "1 năm",
+     "accepted": [
+      "1 năm"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 33,
+     "question": "Điền tên triều đại vào sơ đồ: Ngô – Đinh – Tiền Lê – … – Trần.",
+     "answer": "Lý",
+     "accepted": [
+      "Lý"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 34,
+     "question": "Năm 2010, Hà Nội kỉ niệm bao nhiêu năm Thăng Long kể từ cuộc dời đô năm 1010?",
+     "answer": "1000 năm",
+     "accepted": [
+      "1000 năm"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 35,
+     "question": "Niên hiệu được Lý Công Uẩn sử dụng khi lên ngôi là gì?",
+     "answer": "Thuận Thiên",
+     "accepted": [
+      "Thuận Thiên"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "L1",
+     "title": "Cổng thông tin Chính phủ – Dâng hương tưởng niệm 996 năm Ngày mất Đức vua Lý Thái Tổ",
+     "url": "https://thanglong.chinhphu.vn/dang-huong-tuong-niem-996-nam-ngay-mat-duc-vua-ly-thai-to-103240411143632622.htm"
+    },
+    {
+     "id": "L2",
+     "title": "Bảo tàng Lịch sử quốc gia – Lần đầu tìm thấy mộc bản khắc Chiếu dời đô",
+     "url": "https://baotanglichsu.vn/vi/Articles/3091/6913/lan-djau-tim-thay-moc-ban-khac-chieu-doi-djo.html"
+    }
+   ]
+  },
+  {
+   "characterId": "tran-hung-dao",
+   "title": "Trần Hưng Đạo",
+   "grade": 7,
+   "focus": "Ba lần kháng chiến chống Mông – Nguyên; nguyên nhân, ý nghĩa thắng lợi và vai trò Trần Quốc Tuấn.",
+   "mc": [
+    {
+     "number": 1,
+     "question": "Tên thật của Hưng Đạo Đại Vương là gì?",
+     "options": [
+      "Trần Nhật Duật",
+      "Trần Quốc Tuấn",
+      "Trần Quốc Toản",
+      "Trần Quang Khải"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 2,
+     "question": "Trần Hưng Đạo là danh tướng của triều đại nào?",
+     "options": [
+      "Nhà Trần",
+      "Nhà Lý",
+      "Nhà Lê sơ",
+      "Nhà Hồ"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 3,
+     "question": "Chức vụ Trần Quốc Tuấn đảm nhiệm khi chỉ huy kháng chiến chống Nguyên là gì?",
+     "options": [
+      "Thái úy",
+      "Thượng hoàng",
+      "Thái sư",
+      "Quốc công tiết chế"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 4,
+     "question": "Ba lần kháng chiến chống quân Mông – Nguyên diễn ra vào thế kỉ nào?",
+     "options": [
+      "XIV",
+      "XIII",
+      "XV",
+      "XII"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 5,
+     "question": "Cuộc kháng chiến chống Mông Cổ lần thứ nhất diễn ra vào năm nào (theo cách ghi phổ thông)?",
+     "options": [
+      "1288",
+      "1285",
+      "1287",
+      "1258"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 6,
+     "question": "Cuộc kháng chiến chống Nguyên lần thứ hai diễn ra vào năm nào?",
+     "options": [
+      "1288",
+      "1285",
+      "1282",
+      "1258"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 7,
+     "question": "Chiến thắng Bạch Đằng do Trần Quốc Tuấn chỉ huy diễn ra vào năm nào?",
+     "options": [
+      "981",
+      "938",
+      "1288",
+      "1285"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 8,
+     "question": "Tác phẩm thường được gọi là Hịch tướng sĩ gắn với tác giả nào?",
+     "options": [
+      "Trần Quốc Tuấn",
+      "Trương Hán Siêu",
+      "Trần Quang Khải",
+      "Trần Nhân Tông"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 9,
+     "question": "Trận Bạch Đằng năm 1288 góp phần quyết định thắng lợi của cuộc kháng chiến lần thứ mấy?",
+     "options": [
+      "Lần thứ nhất",
+      "Lần thứ tư",
+      "Lần thứ hai",
+      "Lần thứ ba"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 10,
+     "question": "Mục đích chính của Hịch tướng sĩ là gì?",
+     "options": [
+      "Khơi dậy tinh thần yêu nước, trách nhiệm và quyết tâm chống giặc.",
+      "Công bố kết quả kháng chiến sau khi quân Nguyên rút hết.",
+      "Trình bày lí do chuyển kinh đô khỏi Thăng Long.",
+      "Ban hành các chính sách phục hồi nông nghiệp sau chiến tranh."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 11,
+     "question": "Nguyên nhân quan trọng góp phần vào thắng lợi của ba lần kháng chiến là gì?",
+     "options": [
+      "Đại Việt có lực lượng đông hơn hẳn đối phương ngay từ đầu.",
+      "Sự đoàn kết, quyết tâm của quân dân và sự chỉ huy phù hợp.",
+      "Nhà Nguyên không có khả năng huy động quân đội.",
+      "Đại Việt được các nước láng giềng trực tiếp chỉ huy chiến đấu."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 12,
+     "question": "Vai trò tiêu biểu của Trần Quốc Tuấn trong hai lần kháng chiến sau là gì?",
+     "options": [
+      "Tổ chức, chỉ huy quân đội, góp phần đoàn kết lực lượng kháng chiến.",
+      "Chỉ làm nhiệm vụ ghi chép sử sách của triều đình.",
+      "Chỉ thực hiện nhiệm vụ ngoại giao sau chiến tranh.",
+      "Đảm nhiệm việc lập quốc hiệu mới cho đất nước."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 13,
+     "question": "Vì sao tinh thần đoàn kết có ý nghĩa đối với cuộc kháng chiến thời Trần?",
+     "options": [
+      "Làm cho địa hình không còn ảnh hưởng đến chiến tranh.",
+      "Giúp huy động sức mạnh của nhiều tầng lớp cùng bảo vệ đất nước.",
+      "Thay thế hoàn toàn vai trò chỉ huy của các tướng lĩnh.",
+      "Giúp triều đình không cần chuẩn bị lực lượng quân sự."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 14,
+     "question": "Điểm chung về ý nghĩa của chiến thắng Bạch Đằng năm 938 và năm 1288 là gì?",
+     "options": [
+      "Đều chống lại quân xâm lược nhà Nguyên.",
+      "Đều trực tiếp chấm dứt thời kì Bắc thuộc kéo dài.",
+      "Đều là thắng lợi tiêu biểu chống ngoại xâm, bảo vệ quyền tự chủ dân tộc.",
+      "Đều diễn ra dưới sự chỉ huy của Trần Quốc Tuấn."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 15,
+     "question": "Ý nghĩa lịch sử trực tiếp của ba lần kháng chiến thắng lợi là gì?",
+     "options": [
+      "Mở đầu thời kì Bắc thuộc lần thứ nhất.",
+      "Thành lập vương triều Trần thay thế nhà Lý.",
+      "Giữ vững nền độc lập và chủ quyền của Đại Việt.",
+      "Chuyển kinh đô từ Hoa Lư đến Đại La."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 16,
+     "question": "Cách đánh giá nào đầy đủ hơn về thắng lợi thời Trần?",
+     "options": [
+      "Kết quả chỉ do vị trí địa lí của kinh đô Thăng Long.",
+      "Kết quả chủ yếu do đối phương tự nguyện rút quân.",
+      "Kết quả của sự lãnh đạo triều đình, tài năng tướng lĩnh và sức mạnh toàn dân.",
+      "Kết quả chỉ của riêng Trần Quốc Tuấn, không cần sự tham gia của nhân dân."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 17,
+     "question": "Khi đọc Hịch tướng sĩ, học sinh có thể tìm hiểu rõ nhất khía cạnh nào?",
+     "options": [
+      "Danh sách đầy đủ những người tham gia mọi trận đánh.",
+      "Số dân của tất cả các làng xã thời Trần.",
+      "Tinh thần yêu nước và yêu cầu về trách nhiệm của tướng sĩ.",
+      "Hệ thống thuế ruộng đất thời Trần qua từng năm."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 18,
+     "question": "Tư tưởng khoan thư sức dân gắn với Trần Quốc Tuấn nhấn mạnh điều gì?",
+     "options": [
+      "Chỉ chú trọng củng cố quyền lực của quý tộc.",
+      "Tăng gánh nặng đối với nhân dân để nuôi quân.",
+      "Thu hẹp sự tham gia của nhân dân vào việc nước.",
+      "Chăm lo đời sống nhân dân để tạo nền tảng giữ nước."
+     ],
+     "answer": 3,
+     "level": "hieu",
+     "extended": true
+    },
+    {
+     "number": 19,
+     "question": "Một bảng giới thiệu ghi Bạch Đằng 1288 do Ngô Quyền chỉ huy. Cần sửa thế nào?",
+     "options": [
+      "Đổi người chỉ huy thành Lý Thường Kiệt.",
+      "Đổi năm thành 981 và giữ nguyên Ngô Quyền.",
+      "Giữ nguyên vì hai nhân vật cùng thời.",
+      "Đổi người chỉ huy thành Trần Quốc Tuấn; Ngô Quyền gắn với năm 938."
+     ],
+     "answer": 3,
+     "level": "van-dung",
+     "extended": false
+    },
+    {
+     "number": 20,
+     "question": "Để giới thiệu truyền thống tưởng niệm Trần Hưng Đạo, nhóm học sinh nên chọn di tích nào?",
+     "options": [
+      "Đền Kiếp Bạc",
+      "Đền Hát Môn",
+      "Đền thờ vua Quang Trung",
+      "Đền Đô"
+     ],
+     "answer": 0,
+     "level": "van-dung",
+     "extended": true
+    }
+   ],
+   "tf": [
+    {
+     "number": 21,
+     "context": "Ba lần kháng chiến chống Mông – Nguyên của quân dân Đại Việt diễn ra trong thế kỉ XIII. Trần Quốc Tuấn giữ vai trò chỉ huy đặc biệt quan trọng ở hai lần sau.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Trần Quốc Tuấn là danh tướng nhà Lý.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Cuộc kháng chiến lần thứ hai diễn ra năm 1285.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Vai trò của Trần Quốc Tuấn gắn với sự chỉ huy chung của quân đội.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Có thể giải thích thắng lợi chỉ bằng công lao của một cá nhân.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Ông là danh tướng nhà Trần; thắng lợi có đóng góp của toàn dân.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "T1",
+       "title": "Cổng thông tin điện tử Đồng Nai – Đại danh tướng Trần Hưng Đạo – một nhân cách lớn",
+       "url": "https://dongnai.gov.vn/vi/news/van-hoa-dong-nai/dai-danh-tuong-tran-hung-dao-mot-nhan-cach-lon-55870.html"
+      },
+      {
+       "id": "T2",
+       "title": "Bảo tàng Lịch sử quốc gia – 10 trận thủy chiến kinh điển trong sử Việt (2)",
+       "url": "https://baotanglichsu.vn/vi/Articles/2001/66590/10-tran-thuy-chien-kinh-djien-trong-su-viet-2.html"
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "context": "Hịch tướng sĩ là tác phẩm gắn với Trần Quốc Tuấn, thể hiện sự lo lắng trước hiểm họa ngoại xâm và kêu gọi tướng sĩ có trách nhiệm đối với đất nước.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Tác phẩm là chiếu công bố việc dời đô.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Mục đích chính là khuyến khích tinh thần và trách nhiệm chống giặc.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Tác phẩm được biết đến với tên Hịch tướng sĩ.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Đoạn tư liệu phù hợp để giới thiệu tinh thần yêu nước thời Trần.",
+       "answer": true,
+       "level": "van-dung"
+      }
+     ],
+     "explanation": "Đây là bài hịch, không phải chiếu dời đô.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "T1",
+       "title": "Cổng thông tin điện tử Đồng Nai – Đại danh tướng Trần Hưng Đạo – một nhân cách lớn",
+       "url": "https://dongnai.gov.vn/vi/news/van-hoa-dong-nai/dai-danh-tuong-tran-hung-dao-mot-nhan-cach-lon-55870.html"
+      },
+      {
+       "id": "T3",
+       "title": "Bảo tàng Lịch sử quốc gia – Độc đáo văn hóa Thăng Long: Khoan thư sức dân",
+       "url": "https://baotanglichsu.vn/vi/Articles/3096/6698/djoc-djao-van-hoa-thang-long-khoan-thu-suc-dan.html"
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "context": "Năm 1288, quân dân Đại Việt giành chiến thắng trên sông Bạch Đằng trước quân Nguyên. Trần Quốc Tuấn là người chỉ huy nổi bật của cuộc kháng chiến.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Khi lập trục lịch sử Bạch Đằng, cần phân biệt mốc 938 với 1288.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "b",
+       "text": "Chiến thắng góp phần kết thúc cuộc kháng chiến lần thứ ba.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Đối phương trong trận này là quân Nam Hán.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Chiến thắng diễn ra năm 1288.",
+       "answer": true,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Năm 1288 chống quân Nguyên; 938 chống Nam Hán.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "T2",
+       "title": "Bảo tàng Lịch sử quốc gia – 10 trận thủy chiến kinh điển trong sử Việt (2)",
+       "url": "https://baotanglichsu.vn/vi/Articles/2001/66590/10-tran-thuy-chien-kinh-djien-trong-su-viet-2.html"
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "context": "Triều đình, các tướng lĩnh và nhân dân cùng tham gia sự nghiệp kháng chiến. Trần Quốc Tuấn góp phần củng cố tinh thần đoàn kết, tổ chức và chỉ huy lực lượng.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Vai trò của tướng lĩnh có thể thay thế hoàn toàn sức mạnh nhân dân.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Thắng lợi giúp bảo vệ nền độc lập của Đại Việt.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Khi đánh giá Trần Quốc Tuấn, cần đặt ông trong bối cảnh chung của cuộc kháng chiến.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "d",
+       "text": "Đoàn kết là yếu tố góp phần làm nên thắng lợi.",
+       "answer": true,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Vai trò cá nhân và sức mạnh tập thể cùng góp phần vào thắng lợi.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "T1",
+       "title": "Cổng thông tin điện tử Đồng Nai – Đại danh tướng Trần Hưng Đạo – một nhân cách lớn",
+       "url": "https://dongnai.gov.vn/vi/news/van-hoa-dong-nai/dai-danh-tuong-tran-hung-dao-mot-nhan-cach-lon-55870.html"
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "context": "Tư tưởng khoan thư sức dân được sử sách gắn với lời căn dặn của Trần Quốc Tuấn; đền Kiếp Bạc là nơi tưởng niệm ông.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Có thể xác định mọi hiện vật ở đền đều là đồ dùng của ông chỉ dựa vào địa điểm lưu giữ.",
+       "answer": false,
+       "level": "van-dung"
+      },
+      {
+       "label": "b",
+       "text": "Tư tưởng này chủ trương tăng gánh nặng của nhân dân.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Đền Kiếp Bạc gắn với Trần Quốc Tuấn.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Khoan thư sức dân thể hiện quan niệm coi trọng nhân dân.",
+       "answer": true,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Khoan thư là chăm lo sức dân; niên đại hiện vật cần kiểm chứng.",
+     "extended": true,
+     "sources": [
+      {
+       "id": "T3",
+       "title": "Bảo tàng Lịch sử quốc gia – Độc đáo văn hóa Thăng Long: Khoan thư sức dân",
+       "url": "https://baotanglichsu.vn/vi/Articles/3096/6698/djoc-djao-van-hoa-thang-long-khoan-thu-suc-dan.html"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "number": 26,
+     "question": "Trần Hưng Đạo có tên thật là gì?",
+     "answer": "Trần Quốc Tuấn",
+     "accepted": [
+      "Trần Quốc Tuấn"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 27,
+     "question": "Tên gọi phổ biến của bài hịch do Trần Quốc Tuấn soạn là gì?",
+     "answer": "Hịch tướng sĩ",
+     "accepted": [
+      "Hịch tướng sĩ",
+      "Dụ chư tì tướng hịch văn"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 28,
+     "question": "Chức danh chỉ huy quân sự của Trần Quốc Tuấn trong kháng chiến chống Nguyên là gì?",
+     "answer": "Quốc công tiết chế",
+     "accepted": [
+      "Quốc công tiết chế"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 29,
+     "question": "Trận thắng tiêu biểu trên sông Bạch Đằng thời Trần diễn ra năm nào?",
+     "answer": "1288",
+     "accepted": [
+      "1288"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 30,
+     "question": "Quân dân nhà Trần tiến hành bao nhiêu lần kháng chiến chống Mông – Nguyên?",
+     "answer": "3 lần",
+     "accepted": [
+      "3 lần"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 31,
+     "question": "Tên con sông gắn với chiến thắng quyết định năm 1288 là gì?",
+     "answer": "Bạch Đằng",
+     "accepted": [
+      "Bạch Đằng"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 32,
+     "question": "Điền mốc còn thiếu: 1258 – … – 1287–1288 (ba lần kháng chiến).",
+     "answer": "1285",
+     "accepted": [
+      "1285"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 33,
+     "question": "Hai chiến thắng Bạch Đằng năm 938 và 1288 cách nhau bao nhiêu năm?",
+     "answer": "350 năm",
+     "accepted": [
+      "350 năm"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 34,
+     "question": "Điền thuật ngữ: Hịch tướng sĩ kêu gọi tướng sĩ phát huy lòng yêu nước và quyết tâm chống …",
+     "answer": "giặc ngoại xâm",
+     "accepted": [
+      "giặc ngoại xâm",
+      "giặc Mông – Nguyên"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 35,
+     "question": "Tên di tích thờ Trần Hưng Đạo gắn với địa danh Kiếp Bạc là gì?",
+     "answer": "Đền Kiếp Bạc",
+     "accepted": [
+      "Đền Kiếp Bạc"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "T1",
+     "title": "Cổng thông tin điện tử Đồng Nai – Đại danh tướng Trần Hưng Đạo – một nhân cách lớn",
+     "url": "https://dongnai.gov.vn/vi/news/van-hoa-dong-nai/dai-danh-tuong-tran-hung-dao-mot-nhan-cach-lon-55870.html"
+    },
+    {
+     "id": "T2",
+     "title": "Bảo tàng Lịch sử quốc gia – 10 trận thủy chiến kinh điển trong sử Việt (2)",
+     "url": "https://baotanglichsu.vn/vi/Articles/2001/66590/10-tran-thuy-chien-kinh-djien-trong-su-viet-2.html"
+    },
+    {
+     "id": "T3",
+     "title": "Bảo tàng Lịch sử quốc gia – Độc đáo văn hóa Thăng Long: Khoan thư sức dân",
+     "url": "https://baotanglichsu.vn/vi/Articles/3096/6698/djoc-djao-van-hoa-thang-long-khoan-thu-suc-dan.html"
+    }
+   ]
+  },
+  {
+   "characterId": "nguyen-trai",
+   "title": "Nguyễn Trãi",
+   "grade": 7,
+   "focus": "Khởi nghĩa Lam Sơn; vai trò Nguyễn Trãi; văn hóa và danh nhân thời Lê sơ.",
+   "mc": [
+    {
+     "number": 1,
+     "question": "Nguyễn Trãi tham gia cuộc khởi nghĩa nào đầu thế kỉ XV?",
+     "options": [
+      "Lam Sơn",
+      "Ba Đình",
+      "Tây Sơn",
+      "Hương Khê"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 2,
+     "question": "Người lãnh đạo tối cao của khởi nghĩa Lam Sơn mà Nguyễn Trãi phò tá là ai?",
+     "options": [
+      "Lê Hoàn",
+      "Lê Lai",
+      "Lê Thánh Tông",
+      "Lê Lợi"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 3,
+     "question": "Cuộc khởi nghĩa Lam Sơn chống lại ách đô hộ của triều đại nào?",
+     "options": [
+      "Nhà Tống",
+      "Nhà Thanh",
+      "Nhà Nguyên",
+      "Nhà Minh"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 4,
+     "question": "Khởi nghĩa Lam Sơn diễn ra trong khoảng thời gian nào?",
+     "options": [
+      "1428–1527",
+      "1418–1427",
+      "1400–1407",
+      "1258–1288"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 5,
+     "question": "Tác phẩm nào do Nguyễn Trãi soạn để công bố thắng lợi của khởi nghĩa Lam Sơn?",
+     "options": [
+      "Bạch Đằng giang phú",
+      "Chiếu dời đô",
+      "Bình Ngô đại cáo",
+      "Hịch tướng sĩ"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 6,
+     "question": "Bình Ngô đại cáo được công bố vào năm nào?",
+     "options": [
+      "1442",
+      "1428",
+      "1418",
+      "1424"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 7,
+     "question": "Tập văn thư phục vụ đấu tranh và ngoại giao của nghĩa quân Lam Sơn do Nguyễn Trãi soạn có tên gì?",
+     "options": [
+      "Ức Trai thi tập",
+      "Quân trung từ mệnh tập",
+      "Đại Việt sử kí toàn thư",
+      "Quốc âm thi tập"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 8,
+     "question": "Hiệu của Nguyễn Trãi là gì?",
+     "options": [
+      "Bạch Vân cư sĩ",
+      "Ức Trai",
+      "Thanh Hiên",
+      "Hải Thượng Lãn Ông"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 9,
+     "question": "Tập thơ chữ Nôm tiêu biểu của Nguyễn Trãi là tác phẩm nào?",
+     "options": [
+      "Quân trung từ mệnh tập",
+      "Bình Ngô đại cáo",
+      "Ức Trai thi tập",
+      "Quốc âm thi tập"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 10,
+     "question": "Nguyễn Trãi được vua nào xuống chiếu giải oan năm 1464?",
+     "options": [
+      "Lê Thánh Tông",
+      "Lê Thái Tổ",
+      "Lê Nhân Tông",
+      "Lê Thái Tông"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 11,
+     "question": "Vai trò nổi bật của Nguyễn Trãi trong khởi nghĩa Lam Sơn là gì?",
+     "options": [
+      "Chủ yếu thực hiện việc dời đô từ Hoa Lư ra Đại La.",
+      "Giữ vai trò sứ giả của nhà Minh tại Đại Việt.",
+      "Tham mưu, góp phần hoạch định chủ trương và đấu tranh bằng văn thư.",
+      "Trực tiếp thay Lê Lợi lên ngôi hoàng đế ngay khi khởi nghĩa thắng lợi."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 12,
+     "question": "Tư tưởng nhân nghĩa của Nguyễn Trãi gắn chặt với mục tiêu nào?",
+     "options": [
+      "Bảo vệ cuộc sống nhân dân, chống bạo ngược.",
+      "Duy trì ách đô hộ để ổn định xã hội.",
+      "Đề cao lợi ích riêng của tầng lớp quý tộc.",
+      "Mở rộng chiến tranh nhằm tăng lãnh thổ."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 13,
+     "question": "Việc gửi thư thuyết phục tướng giặc trong khởi nghĩa Lam Sơn có ý nghĩa gì?",
+     "options": [
+      "Kết hợp đấu tranh chính trị, ngoại giao với đấu tranh quân sự.",
+      "Tuyên bố từ bỏ mục tiêu giành lại độc lập.",
+      "Thay thế hoàn toàn hoạt động quân sự của nghĩa quân.",
+      "Chấm dứt vai trò lãnh đạo của Lê Lợi."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 14,
+     "question": "Giá trị lịch sử nổi bật của Bình Ngô đại cáo là gì?",
+     "options": [
+      "Ghi lại quá trình thành lập nhà Trần.",
+      "Đề ra lí do dời đô và phương án xây dựng kinh đô mới.",
+      "Khẳng định nền độc lập, tổng kết và công bố thắng lợi chống Minh.",
+      "Thuyết phục quân dân tham gia cuộc kháng chiến chống Tống."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 15,
+     "question": "Sự đóng góp của Nguyễn Trãi cho thấy thắng lợi Lam Sơn gắn với yếu tố nào?",
+     "options": [
+      "Chủ yếu dựa vào việc chiếm kinh đô ngay từ năm 1418.",
+      "Kết hợp lãnh đạo quân sự, mưu lược và sức mạnh chính nghĩa.",
+      "Chỉ dựa vào sự giúp đỡ của các triều đại phương Bắc.",
+      "Chỉ dựa vào lực lượng vũ trang mà không cần nhân dân."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 16,
+     "question": "Căn cứ nào thể hiện Nguyễn Trãi vừa có công với đất nước vừa có đóng góp văn hóa?",
+     "options": [
+      "Vai trò trong khởi nghĩa Lam Sơn và các trước tác văn học, chính luận.",
+      "Việc trực tiếp tổ chức ba lần kháng chiến chống Nguyên.",
+      "Việc lãnh đạo cuộc dời đô và xây dựng Văn Miếu.",
+      "Việc chỉ huy quân Tây Sơn đánh quân Xiêm và Thanh."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 17,
+     "question": "Việc Nguyễn Trãi sáng tác cả chữ Hán và chữ Nôm cho thấy điều gì?",
+     "options": [
+      "Các sáng tác của ông chỉ thuộc một thể loại văn thư quân sự.",
+      "Ông không có đóng góp gì cho văn học chữ Nôm.",
+      "Sự đóng góp đa dạng vào đời sống văn học dân tộc.",
+      "Ông chỉ sáng tác bằng ngôn ngữ nói, không để lại văn bản."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": true
+    },
+    {
+     "number": 18,
+     "question": "Khi đánh giá ý nghĩa thắng lợi Lam Sơn, nhận định nào phù hợp?",
+     "options": [
+      "Lật đổ nhà Trần và thành lập nhà Hồ.",
+      "Đánh bại quân Thanh và lập triều Tây Sơn.",
+      "Chấm dứt thời Bắc thuộc vào đầu thế kỉ X.",
+      "Chấm dứt ách đô hộ nhà Minh, mở đường xây dựng nhà Lê sơ."
+     ],
+     "answer": 3,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 19,
+     "question": "Một bạn ghi Nguyễn Trãi là người phát động và lãnh đạo tối cao khởi nghĩa Lam Sơn. Cần điều chỉnh thế nào?",
+     "options": [
+      "Đổi tên khởi nghĩa thành Tây Sơn.",
+      "Cả hai đều là vua nhà Lê vào năm 1418.",
+      "Nguyễn Trãi là lãnh tụ, Lê Lợi chỉ làm nhiệm vụ văn thư.",
+      "Lê Lợi là lãnh tụ; Nguyễn Trãi là mưu sĩ có vai trò quan trọng."
+     ],
+     "answer": 3,
+     "level": "van-dung",
+     "extended": false
+    },
+    {
+     "number": 20,
+     "question": "Muốn tìm hiểu đóng góp của Nguyễn Trãi đối với văn học chữ Nôm, nên chọn tư liệu nào?",
+     "options": [
+      "Một văn bản Chiếu dời đô thời Lý.",
+      "Một bảng thống kê thuế thời Nguyễn không liên quan.",
+      "Bản giới thiệu và trích đoạn Quốc âm thi tập có nguồn rõ ràng.",
+      "Một bản đồ chiến trường Tây Sơn không có chú thích."
+     ],
+     "answer": 2,
+     "level": "van-dung",
+     "extended": true
+    }
+   ],
+   "tf": [
+    {
+     "number": 21,
+     "context": "Nguyễn Trãi tham gia nghĩa quân Lam Sơn do Lê Lợi lãnh đạo; ông có vai trò tham mưu và soạn thảo nhiều văn thư phục vụ cuộc đấu tranh chống Minh.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Lê Lợi là người lãnh đạo khởi nghĩa Lam Sơn.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Thắng lợi Lam Sơn chỉ do công lao của một mình Nguyễn Trãi.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Nguyễn Trãi có đóng góp về mưu lược và văn thư.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Nguyễn Trãi tham gia phong trào Tây Sơn.",
+       "answer": false,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Phong trào là Lam Sơn; thắng lợi có đóng góp của nhiều người.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "N1",
+       "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "context": "Sau thắng lợi chống Minh, Nguyễn Trãi thay mặt Lê Lợi soạn Bình Ngô đại cáo, khẳng định chính nghĩa và nền độc lập của đất nước.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Văn bản có ý nghĩa khẳng định nền độc lập.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Khi giới thiệu tác phẩm, cần đặt trong bối cảnh sau thắng lợi chống Minh.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "c",
+       "text": "Tác giả của văn bản là Lý Công Uẩn.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Tác phẩm gắn với thắng lợi khởi nghĩa Lam Sơn.",
+       "answer": true,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Tác giả là Nguyễn Trãi.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "N1",
+       "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "context": "Quân trung từ mệnh tập lưu lại các văn thư gắn với Nguyễn Trãi trong cuộc đấu tranh chống quân Minh; những văn thư này cho thấy vai trò của lập luận, thuyết phục và ngoại giao.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Văn thư thể hiện một mặt đấu tranh bên cạnh quân sự.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Quân trung từ mệnh tập là tên một tập văn thư.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Tập văn thư chứng minh nghĩa quân không tiến hành đấu tranh vũ trang.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Muốn giới thiệu đấu tranh ngoại giao thời Lam Sơn, có thể dùng tập văn thư này làm tư liệu.",
+       "answer": true,
+       "level": "van-dung"
+      }
+     ],
+     "explanation": "Đấu tranh ngoại giao kết hợp với hoạt động quân sự.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "N1",
+       "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "context": "Nguyễn Trãi để lại nhiều tác phẩm bằng chữ Hán và chữ Nôm. Quốc âm thi tập là tập thơ chữ Nôm tiêu biểu, còn Ức Trai thi tập là tập thơ chữ Hán.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Quốc âm thi tập là tác phẩm gắn với Nguyễn Trãi.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Ức Trai thi tập được viết bằng chữ Nôm.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Không nên ghi tất cả tác phẩm Nguyễn Trãi đều là văn bản quân sự.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "d",
+       "text": "Hai tập thơ đều là văn thư gửi tướng nhà Minh.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Ức Trai thi tập là thơ chữ Hán; hai tập là tác phẩm thơ, không phải văn thư ngoại giao.",
+     "extended": true,
+     "sources": [
+      {
+       "id": "N1",
+       "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+      },
+      {
+       "id": "N2",
+       "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "context": "Nguyễn Trãi mất năm 1442 trong vụ án Lệ Chi Viên. Năm 1464, vua Lê Thánh Tông xuống chiếu giải oan cho ông.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Khi giới thiệu vụ án, không nên biến suy đoán chưa được kiểm chứng thành kết luận lịch sử.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "b",
+       "text": "Vụ án Lệ Chi Viên gắn với năm 1442.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Việc giải oan xảy ra trước vụ án.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Việc giải oan diễn ra dưới thời Lê Thánh Tông.",
+       "answer": true,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Giải oan diễn ra sau vụ án 22 năm.",
+     "extended": true,
+     "sources": [
+      {
+       "id": "N2",
+       "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "number": 26,
+     "question": "Nguyễn Trãi phò tá lãnh tụ nào trong cuộc khởi nghĩa Lam Sơn?",
+     "answer": "Lê Lợi",
+     "accepted": [
+      "Lê Lợi"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 27,
+     "question": "Tên tác phẩm công bố thắng lợi chống Minh do Nguyễn Trãi soạn là gì?",
+     "answer": "Bình Ngô đại cáo",
+     "accepted": [
+      "Bình Ngô đại cáo"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 28,
+     "question": "Tên tập văn thư ngoại giao gắn với Nguyễn Trãi trong khởi nghĩa Lam Sơn là gì?",
+     "answer": "Quân trung từ mệnh tập",
+     "accepted": [
+      "Quân trung từ mệnh tập"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 29,
+     "question": "Khởi nghĩa Lam Sơn diễn ra chủ yếu ở thế kỉ nào?",
+     "answer": "XV",
+     "accepted": [
+      "XV",
+      "15"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 30,
+     "question": "Tên hiệu của Nguyễn Trãi là gì?",
+     "answer": "Ức Trai",
+     "accepted": [
+      "Ức Trai"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 31,
+     "question": "Tên tập thơ chữ Nôm tiêu biểu của Nguyễn Trãi là gì?",
+     "answer": "Quốc âm thi tập",
+     "accepted": [
+      "Quốc âm thi tập"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 32,
+     "question": "Nguyễn Trãi được giải oan vào năm nào?",
+     "answer": "1464",
+     "accepted": [
+      "1464"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 33,
+     "question": "Từ năm khởi nghĩa Lam Sơn bùng nổ (1418) đến năm thắng lợi (1427), hai mốc chênh nhau bao nhiêu năm?",
+     "answer": "9 năm",
+     "accepted": [
+      "9 năm"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 34,
+     "question": "Điền từ: Trong tư tưởng Nguyễn Trãi, việc nhân nghĩa trước hết gắn với mục tiêu làm cho … được yên ổn.",
+     "answer": "nhân dân",
+     "accepted": [
+      "nhân dân",
+      "dân"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 35,
+     "question": "Từ năm Nguyễn Trãi mất (1442) đến năm được giải oan (1464) chênh nhau bao nhiêu năm?",
+     "answer": "22 năm",
+     "accepted": [
+      "22 năm"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "N1",
+     "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+     "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+    },
+    {
+     "id": "N2",
+     "title": "Bảo tàng Lịch sử quốc gia – Nguyễn Trãi, anh hùng dân tộc, danh nhân văn hóa (1380–1442)",
+     "url": "https://baotanglichsu.vn/vi/Articles/3098/18122/nguyen-trai-anh-hung-dan-toc-danh-nhan-van-hoa-1380-1442.html"
+    }
+   ]
+  },
+  {
+   "characterId": "quang-trung",
+   "title": "Nguyễn Huệ – Quang Trung",
+   "grade": 8,
+   "focus": "Phong trào Tây Sơn: thắng lợi tiêu biểu, nguyên nhân, ý nghĩa và vai trò Nguyễn Huệ.",
+   "mc": [
+    {
+     "number": 1,
+     "question": "Nguyễn Huệ là một trong những thủ lĩnh của phong trào nào?",
+     "options": [
+      "Yên Thế",
+      "Cần vương",
+      "Lam Sơn",
+      "Tây Sơn"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 2,
+     "question": "Ba anh em lãnh đạo khởi nghĩa Tây Sơn gồm những ai?",
+     "options": [
+      "Nguyễn Lữ, Nguyễn Ánh, Nguyễn Hữu Cảnh.",
+      "Nguyễn Huệ, Nguyễn Hữu Cảnh, Nguyễn Nhạc.",
+      "Nguyễn Nhạc, Nguyễn Ánh, Nguyễn Lữ.",
+      "Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ."
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 3,
+     "question": "Phong trào Tây Sơn bùng nổ vào năm nào?",
+     "options": [
+      "1771",
+      "1789",
+      "1777",
+      "1785"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 4,
+     "question": "Năm 1785, Nguyễn Huệ lãnh đạo quân Tây Sơn đánh bại quân xâm lược nào?",
+     "options": [
+      "Quân Minh",
+      "Quân Thanh",
+      "Quân Nguyên",
+      "Quân Xiêm"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 5,
+     "question": "Chiến thắng chống quân Xiêm năm 1785 gắn với địa danh nào?",
+     "options": [
+      "Rạch Gầm – Xoài Mút",
+      "Ngọc Hồi – Đống Đa",
+      "Chi Lăng – Xương Giang",
+      "Tốt Động – Chúc Động"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 6,
+     "question": "Năm 1786, Nguyễn Huệ tiến ra Thăng Long lật đổ tập đoàn phong kiến nào?",
+     "options": [
+      "Chúa Nguyễn",
+      "Nhà Mạc",
+      "Chúa Trịnh",
+      "Nhà Hồ"
+     ],
+     "answer": 2,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 7,
+     "question": "Nguyễn Huệ lên ngôi Hoàng đế, lấy niên hiệu Quang Trung vào năm nào?",
+     "options": [
+      "1789",
+      "1786",
+      "1785",
+      "1788"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 8,
+     "question": "Chiến thắng Ngọc Hồi – Đống Đa diễn ra vào năm nào?",
+     "options": [
+      "1789",
+      "1785",
+      "1788",
+      "1786"
+     ],
+     "answer": 0,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 9,
+     "question": "Quân xâm lược bị Quang Trung đánh bại đầu xuân Kỷ Dậu là quân của triều đại nào?",
+     "options": [
+      "Nhà Minh",
+      "Nhà Thanh",
+      "Nhà Tống",
+      "Nhà Nguyên"
+     ],
+     "answer": 1,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 10,
+     "question": "Nguyễn Huệ lên ngôi Hoàng đế tại địa danh nào?",
+     "options": [
+      "Thăng Long",
+      "Hoa Lư",
+      "Gia Định",
+      "Phú Xuân"
+     ],
+     "answer": 3,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 11,
+     "question": "Nguyên nhân bùng nổ phong trào Tây Sơn gắn với tình hình nào của Đàng Trong?",
+     "options": [
+      "Chính quyền Đàng Trong vừa giành độc lập từ nhà Minh.",
+      "Chính quyền chúa Nguyễn suy yếu, đời sống nhân dân khó khăn.",
+      "Các địa phương đã thống nhất và kinh tế phát triển ổn định.",
+      "Nhân dân muốn khôi phục bộ máy cai trị của nhà Thanh."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 12,
+     "question": "Chiến thắng Rạch Gầm – Xoài Mút có ý nghĩa trực tiếp nào?",
+     "options": [
+      "Lật đổ chính quyền chúa Trịnh tại Thăng Long.",
+      "Kết thúc cuộc xâm lược của quân Thanh ở phía bắc.",
+      "Đập tan cuộc xâm lược của quân Xiêm, bảo vệ vùng đất phía nam.",
+      "Thành lập nhà Lê sơ sau thắng lợi chống Minh."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 13,
+     "question": "Những thắng lợi năm 1777 và 1786 của phong trào Tây Sơn có tác động chủ yếu nào?",
+     "options": [
+      "Làm cho nhà Nguyễn năm 1802 được thành lập ngay lập tức.",
+      "Góp phần xóa bỏ sự chia cắt Đàng Trong – Đàng Ngoài.",
+      "Hoàn thành việc đánh bại cả quân Xiêm và quân Thanh.",
+      "Thiết lập sự thống trị của nhà Thanh trên cả nước."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 14,
+     "question": "Việc Nguyễn Huệ lên ngôi trước khi chống quân Thanh thể hiện ý nghĩa gì?",
+     "options": [
+      "Chuyển giao quyền chỉ huy cho chính quyền Lê – Trịnh.",
+      "Chấp nhận sự chi phối chính trị của triều Thanh.",
+      "Khẳng định vai trò lãnh đạo và tập hợp lực lượng bảo vệ đất nước.",
+      "Từ bỏ nhiệm vụ chống quân xâm lược ở phía bắc."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 15,
+     "question": "Điểm chung của Rạch Gầm – Xoài Mút và Ngọc Hồi – Đống Đa là gì?",
+     "options": [
+      "Đều là thắng lợi chống quân Thanh ở miền Bắc.",
+      "Đều diễn ra trên sông Tiền vào năm 1785.",
+      "Đều là thắng lợi chống ngoại xâm dưới sự lãnh đạo của Nguyễn Huệ.",
+      "Đều là các sự kiện trực tiếp lật đổ chúa Nguyễn."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 16,
+     "question": "Nhận định nào phản ánh đầy đủ hơn vai trò Nguyễn Huệ trong phong trào Tây Sơn?",
+     "options": [
+      "Lãnh đạo những thắng lợi chống ngoại xâm, góp phần thống nhất đất nước.",
+      "Chỉ lãnh đạo cuộc đấu tranh chống chúa Trịnh, không chống ngoại xâm.",
+      "Chỉ tham gia hoạt động văn hóa sau khi phong trào kết thúc.",
+      "Chủ yếu là người soạn văn thư cho các thủ lĩnh Tây Sơn."
+     ],
+     "answer": 0,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 17,
+     "question": "Yếu tố chủ quan quan trọng góp phần làm nên những thắng lợi của Tây Sơn là gì?",
+     "options": [
+      "Ưu thế tuyệt đối về quân số trong mọi cuộc chiến.",
+      "Sự thống nhất sẵn có của các tập đoàn phong kiến.",
+      "Sự ủng hộ của nhân dân và tài năng lãnh đạo của bộ chỉ huy.",
+      "Sự chi viện thường xuyên của quân Xiêm và Thanh."
+     ],
+     "answer": 2,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 18,
+     "question": "Chiếu khuyến nông của Quang Trung hướng tới mục tiêu nào?",
+     "options": [
+      "Thu hẹp diện tích ruộng được canh tác.",
+      "Khôi phục sản xuất nông nghiệp và khai khẩn ruộng bỏ hoang.",
+      "Hạn chế việc trở về quê cũ để sản xuất.",
+      "Tập trung toàn bộ dân cư vào các đô thị mới."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": true
+    },
+    {
+     "number": 19,
+     "question": "Việc lập Viện Sùng Chính và dịch sách sang chữ Nôm phản ánh chủ trương nào?",
+     "options": [
+      "Chuyển toàn bộ việc dạy học sang tiếng nước ngoài.",
+      "Chú trọng giáo dục và phát huy chữ viết dân tộc.",
+      "Bãi bỏ việc học tập và biên soạn sách.",
+      "Chỉ sử dụng chữ Hán trong mọi hoạt động giáo dục."
+     ],
+     "answer": 1,
+     "level": "hieu",
+     "extended": true
+    },
+    {
+     "number": 20,
+     "question": "Một sơ đồ ghi 1785: chống Thanh; 1789: chống Xiêm. Cách sửa nào đúng?",
+     "options": [
+      "1785: chống Xiêm; 1789: chống Thanh.",
+      "1785: chống Thanh; 1789: chống Minh.",
+      "Giữ nguyên hai mốc vì đều là quân xâm lược.",
+      "1785: chống Minh; 1789: chống Thanh."
+     ],
+     "answer": 0,
+     "level": "van-dung",
+     "extended": false
+    }
+   ],
+   "tf": [
+    {
+     "number": 21,
+     "context": "Phong trào Tây Sơn do ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ lãnh đạo. Phong trào bùng nổ năm 1771 và đạt nhiều thắng lợi chống các tập đoàn phong kiến.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Việc lật đổ các tập đoàn phong kiến góp phần xóa bỏ chia cắt đất nước.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Nguyễn Huệ là một trong ba anh em lãnh đạo phong trào.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Phong trào Tây Sơn ra đời sau chiến thắng Ngọc Hồi – Đống Đa.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Phong trào bùng nổ năm 1789.",
+       "answer": false,
+       "level": "biet"
+      }
+     ],
+     "explanation": "Phong trào bùng nổ năm 1771, trước chiến thắng 1789.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "Q1",
+       "title": "Bảo tàng Lịch sử quốc gia – Khánh thành Nhà trưng bày Bảo tàng Quang Trung tỉnh Bình Định (tên địa danh theo thời điểm bài viết)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/69636/khanhthanh-nha-trung-bay-bao-tang-quang-trung-tinh-binhdjinh.html"
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "context": "Năm 1785, Nguyễn Huệ lãnh đạo quân Tây Sơn giành thắng lợi tại Rạch Gầm – Xoài Mút, đánh bại quân Xiêm xâm lược.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Chiến thắng diễn ra ở Ngọc Hồi – Đống Đa.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Đối phương trong cuộc kháng chiến năm 1785 là quân Xiêm.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Khi giới thiệu hai chiến thắng chống ngoại xâm của Nguyễn Huệ, cần phân biệt năm 1785 và năm 1789.",
+       "answer": true,
+       "level": "van-dung"
+      },
+      {
+       "label": "d",
+       "text": "Thắng lợi góp phần bảo vệ chủ quyền đất nước.",
+       "answer": true,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Rạch Gầm – Xoài Mút chống Xiêm; Ngọc Hồi – Đống Đa chống Thanh.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "Q1",
+       "title": "Bảo tàng Lịch sử quốc gia – Khánh thành Nhà trưng bày Bảo tàng Quang Trung tỉnh Bình Định (tên địa danh theo thời điểm bài viết)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/69636/khanhthanh-nha-trung-bay-bao-tang-quang-trung-tinh-binhdjinh.html"
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "context": "Cuối năm 1788, Nguyễn Huệ lên ngôi Hoàng đế, lấy niên hiệu Quang Trung. Đầu xuân năm 1789, quân Tây Sơn đánh bại quân Thanh và giải phóng Thăng Long.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Chiến thắng đầu xuân 1789 diễn ra trước khi ông lên ngôi.",
+       "answer": false,
+       "level": "biet"
+      },
+      {
+       "label": "b",
+       "text": "Nguyễn Huệ lấy niên hiệu Quang Trung.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "c",
+       "text": "Thắng lợi bảo vệ nền độc lập dân tộc.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Chiến thắng này trực tiếp chấm dứt ách đô hộ của nhà Minh.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Ông lên ngôi năm 1788; đối phương năm 1789 là quân Thanh.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "Q1",
+       "title": "Bảo tàng Lịch sử quốc gia – Khánh thành Nhà trưng bày Bảo tàng Quang Trung tỉnh Bình Định (tên địa danh theo thời điểm bài viết)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/69636/khanhthanh-nha-trung-bay-bao-tang-quang-trung-tinh-binhdjinh.html"
+      },
+      {
+       "id": "Q2",
+       "title": "Bảo tàng Lịch sử quốc gia – Thăng Long – Hà Nội thời Tây Sơn",
+       "url": "https://baotanglichsu.vn/vi/Articles/3096/6442/thang-long-ha-noi-thoi-tay-son.html"
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "context": "Những thắng lợi của Tây Sơn gắn với sự hưởng ứng của nhân dân, sự chỉ huy của các thủ lĩnh và tài năng của Nguyễn Huệ trong hai cuộc kháng chiến chống ngoại xâm.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Có thể đánh giá Nguyễn Huệ trong mối liên hệ với sức mạnh của nhân dân.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "b",
+       "text": "Thắng lợi chỉ do một cá nhân, không phụ thuộc vào lực lượng nghĩa quân.",
+       "answer": false,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Phong trào vừa góp phần xóa bỏ chia cắt vừa bảo vệ độc lập.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "d",
+       "text": "Khi lập bảng đóng góp của Nguyễn Huệ, nên phân biệt thắng lợi trong nước với thắng lợi chống ngoại xâm.",
+       "answer": true,
+       "level": "van-dung"
+      }
+     ],
+     "explanation": "Cần đánh giá cả vai trò cá nhân và sức mạnh tập thể.",
+     "extended": false,
+     "sources": [
+      {
+       "id": "Q1",
+       "title": "Bảo tàng Lịch sử quốc gia – Khánh thành Nhà trưng bày Bảo tàng Quang Trung tỉnh Bình Định (tên địa danh theo thời điểm bài viết)",
+       "url": "https://baotanglichsu.vn/vi/Articles/3091/69636/khanhthanh-nha-trung-bay-bao-tang-quang-trung-tinh-binhdjinh.html"
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "context": "Sau chiến thắng chống Thanh, Quang Trung chú trọng phục hồi sản xuất và giáo dục. Những văn bản liên quan đến việc thi hành Chiếu khuyến nông và dịch sách còn được bảo tàng lưu giữ.",
+     "statements": [
+      {
+       "label": "a",
+       "text": "Chỉ cần nhìn hình ảnh một văn bản là đủ để xác định chính xác năm ban hành dù không có chú thích.",
+       "answer": false,
+       "level": "van-dung"
+      },
+      {
+       "label": "b",
+       "text": "Việc dịch sách góp phần phát triển giáo dục và văn hóa.",
+       "answer": true,
+       "level": "hieu"
+      },
+      {
+       "label": "c",
+       "text": "Chiếu khuyến nông gắn với chính sách kinh tế.",
+       "answer": true,
+       "level": "biet"
+      },
+      {
+       "label": "d",
+       "text": "Các chủ trương này cho thấy ông chỉ quan tâm chiến tranh.",
+       "answer": false,
+       "level": "hieu"
+      }
+     ],
+     "explanation": "Quang Trung còn quan tâm kinh tế, giáo dục; cần kiểm tra tên, nguồn và niên đại văn bản.",
+     "extended": true,
+     "sources": [
+      {
+       "id": "Q2",
+       "title": "Bảo tàng Lịch sử quốc gia – Thăng Long – Hà Nội thời Tây Sơn",
+       "url": "https://baotanglichsu.vn/vi/Articles/3096/6442/thang-long-ha-noi-thoi-tay-son.html"
+      },
+      {
+       "id": "Q3",
+       "title": "Bảo tàng Lịch sử quốc gia – Văn bản Quang Trung lưu giữ tại Bảo tàng Lịch sử Quốc gia",
+       "url": "https://baotanglichsu.vn/vi/Articles/3101/18710/van-ban-quang-trung-luu-giu-tai-bao-tang-lich-su-quoc-gia.html"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "number": 26,
+     "question": "Tên ba anh em Tây Sơn ngoài Nguyễn Huệ gồm Nguyễn Nhạc và ai?",
+     "answer": "Nguyễn Lữ",
+     "accepted": [
+      "Nguyễn Lữ"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 27,
+     "question": "Phong trào Tây Sơn bùng nổ năm nào?",
+     "answer": "1771",
+     "accepted": [
+      "1771"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 28,
+     "question": "Tên chiến thắng tiêu biểu chống Xiêm năm 1785 là gì?",
+     "answer": "Rạch Gầm – Xoài Mút",
+     "accepted": [
+      "Rạch Gầm – Xoài Mút"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 29,
+     "question": "Tên tập đoàn phong kiến bị Nguyễn Huệ lật đổ ở Thăng Long năm 1786 là gì?",
+     "answer": "Chúa Trịnh",
+     "accepted": [
+      "Chúa Trịnh",
+      "tập đoàn Trịnh"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 30,
+     "question": "Niên hiệu của Nguyễn Huệ sau khi lên ngôi Hoàng đế là gì?",
+     "answer": "Quang Trung",
+     "accepted": [
+      "Quang Trung"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 31,
+     "question": "Tên chiến thắng tiêu biểu chống Thanh vào đầu xuân năm 1789 là gì?",
+     "answer": "Ngọc Hồi – Đống Đa",
+     "accepted": [
+      "Ngọc Hồi – Đống Đa"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": false
+    },
+    {
+     "number": 32,
+     "question": "Điền năm còn thiếu trong sơ đồ: 1771 – khởi nghĩa; 1785 – thắng quân Xiêm; 1788 – lên ngôi; … – thắng quân Thanh.",
+     "answer": "1789",
+     "accepted": [
+      "1789"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 33,
+     "question": "Hai chiến thắng Rạch Gầm – Xoài Mút (1785) và Ngọc Hồi – Đống Đa (1789) cách nhau bao nhiêu năm?",
+     "answer": "4 năm",
+     "accepted": [
+      "4 năm"
+     ],
+     "note": null,
+     "level": "hieu",
+     "extended": false
+    },
+    {
+     "number": 34,
+     "question": "Tên văn bản Quang Trung ban hành nhằm phục hồi sản xuất nông nghiệp là gì?",
+     "answer": "Chiếu khuyến nông",
+     "accepted": [
+      "Chiếu khuyến nông"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    },
+    {
+     "number": 35,
+     "question": "Viện Sùng Chính thực hiện dịch sách chữ Hán sang loại chữ nào?",
+     "answer": "Chữ Nôm",
+     "accepted": [
+      "Chữ Nôm"
+     ],
+     "note": null,
+     "level": "biet",
+     "extended": true
+    }
+   ],
+   "sources": [
+    {
+     "id": "Q1",
+     "title": "Bảo tàng Lịch sử quốc gia – Khánh thành Nhà trưng bày Bảo tàng Quang Trung tỉnh Bình Định (tên địa danh theo thời điểm bài viết)",
+     "url": "https://baotanglichsu.vn/vi/Articles/3091/69636/khanhthanh-nha-trung-bay-bao-tang-quang-trung-tinh-binhdjinh.html"
+    },
+    {
+     "id": "Q2",
+     "title": "Bảo tàng Lịch sử quốc gia – Thăng Long – Hà Nội thời Tây Sơn",
+     "url": "https://baotanglichsu.vn/vi/Articles/3096/6442/thang-long-ha-noi-thoi-tay-son.html"
+    },
+    {
+     "id": "Q3",
+     "title": "Bảo tàng Lịch sử quốc gia – Văn bản Quang Trung lưu giữ tại Bảo tàng Lịch sử Quốc gia",
+     "url": "https://baotanglichsu.vn/vi/Articles/3101/18710/van-ban-quang-trung-luu-giu-tai-bao-tang-lich-su-quoc-gia.html"
+    }
+   ]
+  }
+ ]
+}

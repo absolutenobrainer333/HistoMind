@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Trò chuyện với nhân vật lịch sử Việt Nam dựa trên tư liệu đã được giáo viên duyệt."><title>HistoMind</title><link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script><script type="module" src="/production-client.js"></script><script type="module" src="/classroom-client.js"></script><script type="module" src="/quiz-client.js"></script><script type="module" src="/auth-client.js"></script></head>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Trò chuyện với nhân vật lịch sử Việt Nam dựa trên tư liệu đã được giáo viên duyệt."><title>HistoMind</title><link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script><script type="module" src="/production-client.js"></script><script type="module" src="/classroom-client.js"></script><script type="module" src="/quiz-client.js"></script><script type="module" src="/review-client.js"></script><script type="module" src="/auth-client.js"></script></head>
 <body><a class="skip" href="#main">Đến nội dung chính</a>
 <aside class="sidebar">
 <a class="brand" href="/" aria-label="HistoMind, trang chủ"><span class="brandmark" aria-hidden="true">H</span>HistoMind</a>
@@ -11,6 +11,7 @@
 <button class="nav" data-view="context"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg>Hồ sơ và tư liệu</button>
 <button class="nav" data-view="verify"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Kiểm chứng</button>
 <button class="nav" data-view="worksheet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="m9 8.5 1.2 1.2L12.5 7.5M9 14l1.2 1.2 2.3-2.2M14.5 8.8H16M14.5 14.3H16"/></svg>Quiz</button>
+<button class="nav" data-view="review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h6a2 2 0 0 1 2 2v12a1.5 1.5 0 0 0-1.5-1.5h-6.5z"/><path d="M19.5 5.5h-6a2 2 0 0 0-1 .3M12.5 19.5a1.5 1.5 0 0 1 1.5-1.5h5.5v-12.5"/><path d="m15 10.5 1.2 1.2 2.3-2.4"/></svg>Ôn tập</button>
 <button class="nav" data-view="classroom"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M3.5 19c.7-3 3-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><path d="M16 5.5a3 3 0 0 1 0 5.4M17.5 14.8c1.4.6 2.4 1.9 2.8 4.2"/></svg>Lớp học</button>
 </nav>
 <div class="side-bottom"><button class="text-button account-link" data-view="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg><span>Đăng nhập</span></button><button class="text-button teacher-link" data-view="teacher" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5h13v16h-13z"/><path d="M9 4.5v-1h6v1M9 10h6M9 14h6"/></svg>Dành cho giáo viên</button></div>
@@ -39,6 +40,7 @@
 
 <section id="worksheet" class="view" hidden><div class="section-heading"><h2>Quiz</h2></div><div id="quiz-root" aria-live="polite"></div></section>
 
+<section id="review" class="view" hidden><div class="section-heading"><h2>Ôn tập</h2></div><p class="intro">Chọn bộ đề theo nhân vật. Mỗi bộ gồm 3 phần: nhiều lựa chọn, đúng – sai và trả lời ngắn. Nộp bài xong em sẽ thấy điểm, đáp án và giải thích.</p><div id="review-root" aria-live="polite"></div></section>
 <section id="classroom" class="view" hidden><div class="section-heading"><h2>Lớp học</h2></div><p class="intro">Nhập mã lớp thầy cô đưa để nhận nhiệm vụ, nộp bài và xem nhận xét. Hạn nộp tính theo giờ Việt Nam.</p><div id="classroom-content"></div></section>
 
 <section id="account" class="view" hidden><div class="section-heading"><h2>Tài khoản</h2></div><p class="intro">Đăng nhập để vào lớp học, nộp bài và đối thoại với nhân vật. Khi tạo tài khoản, chọn vai trò Học sinh hoặc Giáo viên.</p><div id="account-content"></div></section>

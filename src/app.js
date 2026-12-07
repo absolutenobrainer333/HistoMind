@@ -39,7 +39,7 @@ function toast(message){$('#toast').textContent=message;$('#toast').classList.ad
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{/* trình duyệt chặn lưu */}}
 
 // Điều hướng
-const views=['dialogue','context','verify','worksheet','teacher','classroom','account'];
+const views=['dialogue','context','verify','worksheet','review','teacher','classroom','account'];
 // Chưa đăng nhập (chế độ đăng nhập riêng): mọi mục đều chuyển về trang Tài khoản, nhớ mục định mở để quay lại sau khi đăng nhập.
 let signInRequired=false;
 function view(name,focus=true){if(!views.includes(name))name='dialogue';if(signInRequired&&name!=='account'){try{sessionStorage.setItem('histomind-return-view',name);}catch{/* bỏ qua */}name='account';}$$('.view').forEach(e=>e.hidden=e.id!==name);$$('.nav[data-view]').forEach(b=>{const on=b.dataset.view===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});history.replaceState(null,'','#'+name);if(focus){$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}}

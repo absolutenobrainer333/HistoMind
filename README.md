@@ -102,3 +102,14 @@ Mỗi nhiệm vụ giáo viên giao có một quiz trắc nghiệm 5–10 câu. 
 - Đề được lưu cố định cùng nhiệm vụ (`assignments.quiz_json`, migration `0003_quiz.sql`). Học sinh không nhận được đáp án trước khi nộp; máy chủ chấm và khóa bài (`quiz_attempts`). Giáo viên xem điểm, cho làm lại, xuất CSV.
 - Model: `GEMINI_QUIZ_MODEL` (mặc định `gemini-3.5-flash-lite`). Khi không có AI, giáo viên vẫn tự soạn quiz được.
 - Nhiệm vụ cũ dạng tự luận và bài đã nộp vẫn xem được (chỉ đọc); không nhận bài tự luận mới cho nhiệm vụ có quiz.
+
+## Ôn tập (ngân hàng 175 câu)
+
+Mục **Ôn tập** có 5 bộ đề cố định, mỗi nhân vật một bộ 35 câu, giữ nguyên thứ tự trong file Word: Phần I 20 câu nhiều lựa chọn, Phần II 5 câu đúng–sai (mỗi câu 4 ý), Phần III 10 câu trả lời ngắn. Máy chủ chỉ gửi câu hỏi; khi học sinh nộp mới chấm và trả đáp án, giải thích, nguồn. Điểm: mỗi câu/ý là một đơn vị (50 đơn vị một bộ), quy đổi thang 10, kèm thống kê theo mức Biết/Hiểu/Vận dụng. Kết quả lưu theo tài khoản (`review_attempts`, migration `0006_review.sql`); giáo viên xem thống kê từng bộ đề.
+
+Cập nhật bộ đề sau khi sửa file Word:
+
+    python -X utf8 scripts/import_question_bank.py Ngan_hang_175_cau_hoi_5_nhan_vat_Lich_su_THCS.docx
+    npm run build
+
+Script dừng nếu có câu thiếu lựa chọn hoặc đáp án. Trả lời ngắn được chấm linh hoạt (không phân biệt hoa thường, bỏ qua dấu câu, chấp nhận cách viết trong ngoặc ở phần đáp án như "XI (11)", "Chiếu dời đô (Thiên đô chiếu)"; gõ không dấu vẫn tính đúng nhưng được nhắc).
